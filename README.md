@@ -1,2 +1,2 @@
-# DATA3001---
+# DATA3001
 larping the course
