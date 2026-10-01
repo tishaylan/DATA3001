@@ -1,2 +1,2 @@
 # DATA3001
-README TBD
+start with README proposal
