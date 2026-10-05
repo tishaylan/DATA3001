@@ -5,17 +5,31 @@
 
 ## 1. Project Overview
 
-Briefly describe the problem your group will investigate and what you plan to produce.
+## 1. Project Overview
 
-> [1–2 paragraphs describing the project, its main goal, and the proposed data product/analysis.]
+Marine temperature alerts usually tell us that a place is unusually warm, but not why. In the Kuroshio region, warm water can appear because the current carries it in from elsewhere, because the sea surface heats locally through the air above it, or through a mix of both. The cause matters, because warm water carried in by a current may last longer than local heating, which changes what fisheries, aquaculture operators and coastal communities should expect.
+
+We propose a monitoring tool that follows drifting ocean buoys from the Global Drifter Program through the Kuroshio region. For each new hourly reading, it will:
+
+1. compare the buoy's temperature with what is normal for that place and time of year,
+2. flag the reading if it is unusually warm, and
+3. estimate how much of the warming came from the buoy moving into warmer water, and how much from the water itself changing along the buoy's path.
+
+The tool is a transparent monitoring aid, not a black-box forecast. It will also report how many drifters are nearby, so users know how much to trust each alert.
+
+**Scope.** We use near-surface temperature and velocity data from the drifters, and we test the tool by replaying past data as if it were arriving live. We do not claim to predict ocean currents, estimate economic losses, or provide an operational warning service.
+
+
+
 
 ## 2. Research Questions and Objectives
 
 ### Research Questions
 
-* **RQ1:** [Question]
-* **RQ2:** [Question]
-* **RQ3:** [Question]
+* **RQ1:** Can an anomaly detector flag extremes as data arrives?
+* **RQ2:** can anomaly growth be split into “carried in” vs “changed along the path” from drifter data alone?
+* **RQ3:** Is the dominant contribution at alarm time associated with even duration?
+* **RQ4:** Where, and how often, can the array support detection?
 
 ### Objectives
 
