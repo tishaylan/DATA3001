@@ -1,7 +1,7 @@
 # Project Proposal: [Project Title]
 
 **Group:** [Group name / group number]
-**Members:** [Name 1], [Name 2], [Name 3], [Name 4]
+**Members:** Mohammed Alketbi, [Name 2], [Name 3], [Name 4]
 
 ## 1. Project Overview
 
@@ -19,6 +19,10 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 **Scope.** We use near-surface temperature and velocity data from the drifters, and we test the tool by replaying past data as if it were arriving live. We do not claim to predict ocean currents, estimate economic losses, or provide an operational warning service.
 
+RQ1: Using only past data, can an anomaly detector flag temperature extremes better than a simple raw-temperature threshold?
+RQ2: When the temperature rises above normal, can we tell from drifter data whether the drifter moved into warmer water or the water itself got warmer, and is this consistent with ERA5 weather data?
+RQ3: At the moment an alarm goes off, is the dominant cause (carried in or water got warmer) associated with how long the warm event lasts?
+RQ4: Where, and how often, are there enough drifters to support detection?
 
 
 
@@ -26,10 +30,10 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 ### Research Questions
 
-* **RQ1:** Can an anomaly detector flag extremes as data arrives?
-* **RQ2:** can anomaly growth be split into “carried in” vs “changed along the path” from drifter data alone?
-* **RQ3:** Is the dominant contribution at alarm time associated with even duration?
-* **RQ4:** Where, and how often, can the array support detection?
+* **RQ1:** Using only past data, can an anomaly detector flag temperature extremes better than a simple raw-temperature threshold?
+* **RQ2:** When the temperature rises above normal, can we tell from drifter data whether the drifter moved into warmer water or the water itself got warmer, and is this consistent with ERA5 weather data?
+* **RQ3:** At the moment an alarm goes off, is the dominant cause (carried in or water got warmer) associated with how long the warm event lasts?
+* **RQ4:** Where, and how often, are there enough drifters to support detection?
 
 ### Objectives
 
