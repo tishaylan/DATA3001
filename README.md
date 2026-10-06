@@ -36,15 +36,21 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 ## 3. Background and Significance
 
-Explain:
+### Background and Previous Research
 
-* What is the problem?
-* Why is it important?
-* Who or what is affected?
-* What existing studies or solutions address this problem?
-* What gap or opportunity does your project address?
+The Kuroshio carries warm water northeastward along southern Japan. Changes in its path can affect coastal sea-surface temperature. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025. It was the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3°C above the historical average and sometimes reached anomalies of 5°C (Sugimoto, 2025). Therefore, unusually warm water may result from current transport, local air-sea heating, or both.
 
-[Background, motivation, and relevant existing work.]
+Most temperature alerts compare a fixed location with its historical average. This shows where warming occurs but does not clearly explain why. GDP drifters provide a different view because they record position, velocity and near-surface temperature while moving with the water (Elipot et al., 2016; Elipot et al., 2022a).
+
+Our project uses the non-diurnal temperature variable `sst1`. Each reading is compared with a seasonal normal for the same 1° grid cell, calculated from 2003-2014 data. ERA5 weather and heat-flux data are used to check whether an anomaly is consistent with local atmospheric heating (Copernicus Climate Change Service, 2018). Our dataset contains around 1.70 million hourly readings from 831 drifters. This provides enough data to test the detector, although coverage changes between years and locations.
+
+### Why This Matters
+
+Current-driven warming may behave differently from warming caused by local weather. Identifying the likely cause can make a temperature alert easier to understand. However, our tool will not forecast currents or calculate economic losses.
+
+Changes in temperature and ocean currents can affect fishing grounds, fuel costs and aquaculture conditions. The Fisheries Agency of Japan (2025) reports that marine environmental changes are already affecting fishing, aquaculture and coastal businesses.
+
+Kushimoto is one example within our study region. The town produces around 1,085 tonnes of farmed Pacific bluefin tuna and 1,131 tonnes of red sea bream. Their reported production values are ¥4.101 billion and ¥867 million respectively (Wakayama Prefecture, 2022). These figures do not prove that warm events cause economic losses. Instead, they show why clearer ocean-temperature information may be useful for communities that depend on marine industries.
 
 ## 4. Data and Study Region
 
@@ -108,4 +114,18 @@ Briefly define what your group can realistically accomplish.
 
 ## References
 
-[Add references to relevant studies, methods, and the Global Drifter Program dataset.]
+Copernicus Climate Change Service. (2018). *ERA5 hourly data on single levels*. Climate Data Store. doi:10.24381/cds.adbb2d47.
+
+Elipot, S., Lumpkin, R., Perez, R. C., Lilly, J. M., Early, J. J. & Sykulski, A. M. (2016). A global surface drifter data set at hourly resolution. *Journal of Geophysical Research: Oceans* **121**, 2937-2966. doi:10.1002/2016JC011716.
+
+Elipot, S., Sykulski, A., Lumpkin, R., Centurioni, L. & Pazos, M. (2022a). A dataset of hourly sea surface temperature from drifting buoys. *Scientific Data* **9**, 567. doi:10.1038/s41597-022-01670-2.
+
+Elipot, S., Sykulski, A., Lumpkin, R., Centurioni, L. & Pazos, M. (2022b). *Hourly location, current velocity, and temperature collected from Global Drifter Program drifters world-wide*. NOAA National Centers for Environmental Information. Dataset version 2.01.1. doi:10.25921/x46c-3620. Accessed 5 October 2026.
+
+Fisheries Agency of Japan. (2025). *Impacts of marine environmental change on fisheries and aquaculture*. Ministry of Agriculture, Forestry and Fisheries, Japan. Accessed 7 October 2026.
+
+Japan Meteorological Agency. (2025). *Kuroshio Large Meander portal: August 2017 to April 2025*. Japan Meteorological Agency. Accessed 7 October 2026.
+
+Sugimoto, S. (2025). Marine heatwave off Tokai, Japan, attributed to the Kuroshio Large Meander Path, and an associated increase in summer rainfall over Japan. *Journal of Oceanography* **81**, 63-79. doi:10.1007/s10872-024-00741-9.
+
+Wakayama Prefecture. (2022). *Kushimoto Regional Comprehensive Fisheries Infrastructure Development Plan*. Wakayama Prefecture. Accessed 7 October 2026.
