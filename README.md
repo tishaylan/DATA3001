@@ -56,7 +56,9 @@ All groups will use the **Global Drifter Program (GDP)** dataset. Describe how y
 * **Observations:** [Number of observations/drifters, if known]
 * **Selection:** [Explain any filtering or selection criteria]
 
-[Briefly explain why this region, time period, and subset of the data are appropriate for your research questions.]
+Our group has chosen the Kuroshio and its Extension, 130–150°E and 28–40°N, and selected the drifter data by longitude and latitude. The region contains 1,701,931 hourly readings from 831 drifters. The archive runs from March 1990 to October 2022, but only 1.25% of readings are from before 2003, so we use 2003–2022 (2022 ends on 31 October). Our analysis uses the fitted non-diurnal sea surface temperature (`sst1`), which removes the daily day–night cycle so that it reflects changes over several days. We use it to build a normal temperature for each 1° square and time of year from 2003–2014, and compare later readings with that normal.
+
+We cleaned the data with three filters. First, we kept only readings with quality flag 5, meaning both the temperature estimate and its uncertainty are within the expected range, which keeps 95.1% of readings. Second, we kept only readings whose standard uncertainty (`err_sst1`) is at most 0.3 K, which removes a further 0.20% where the fit was unreliable, including a short episode in one drifter in March 2011 where the fitted temperature was physically impossible. Third, we kept only `sst1` between 2 and 32 °C, limits we chose for plausibility, which removes 510 readings (about 0.03%) from three drifters, such as readings of 43.7 °C. After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain.
 
 ## 5. Initial Analysis
 
