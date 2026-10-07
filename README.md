@@ -5,15 +5,15 @@
 
 ## 1. Project Overview
 
-Marine temperature alerts usually tell us that a place is unusually warm, but not why. In the Kuroshio region, warm water can appear because the current carries it in from elsewhere, because the sea surface heats locally through the air above it, or through a mix of both. The cause matters, because warm water carried in by a current may last longer than local heating, which changes what fisheries, aquaculture operators and coastal communities should expect.
+Marine temperature alerts usually tell us that a place is unusually warm, but not why. In the Kuroshio region, warm water can appear because the current carries it in from elsewhere, because the sea surface heats locally through the air above it, or through a mix of both. The cause matters because warm water carried in by a current may persist longer than locally generated warming, affecting how fisheries, aquaculture operators and coastal communities interpret and respond to these events.
 
 We propose a monitoring tool that follows drifting ocean buoys from the Global Drifter Program through the Kuroshio region. For each new hourly reading, it will:
 
 1. compare the buoy's temperature with what is normal for that place and time of year,
 2. flag the reading if it is unusually warm, and
-3. estimate how much of the warming came from the buoy moving into warmer water, and how much from the water itself changing along the buoy's path.
+3. estimate how much of the warming was carried in as the buoy moved into warmer water, and how much formed along the buoy's path.
 
-The tool is a transparent monitoring aid, not a black-box forecast. It will also report how many drifters are nearby, so users know how much to trust each alert.
+The tool is a transparent monitoring aid, not a black-box forecast. It will also report how many drifters are nearby to indicate how well each alert is supported by available observations.
 
 **Scope.** We use near-surface temperature and velocity data from the drifters, and we test the tool by replaying past data as if it were arriving live. We do not claim to predict ocean currents, estimate economic losses, or provide an operational warning service.
 
@@ -28,9 +28,9 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 ### Objectives
 
-* [Objective 1]
-* [Objective 2]
-* [Objective 3]
+* Develop and evaluate an anomaly-based detector for identifying unusually warm sea surface temperatures from hourly GDP drifter data.
+* Distinguish whether detected warming is more consistent with heat carried in by ocean currents or warming formed along the drifter's path, and assess whether the identified cause is associated with event persistence.
+* Assess the spatial and temporal coverage of GDP drifters to determine where and when the proposed detection approach can be reliably applied.
 
 ## 3. Background and Significance
 
