@@ -61,15 +61,38 @@ Kushimoto, within our study region, provides a relevant case study. The town pro
 
 Our group has chosen the Kuroshio and its Extension, 130–150°E and 28–40°N, and selected the drifter data by longitude and latitude. The region contains 1,701,931 hourly readings from 831 drifters. The archive runs from March 1990 to October 2022, but only 1.25% of readings are from before 2003, so we use 2003–2022 (2022 ends on 31 October). Our analysis uses the fitted non-diurnal sea surface temperature (`sst1`), which removes the daily day–night cycle so that it reflects changes over several days. We use it to build a normal temperature for each 1° square and time of year from 2003–2014, and compare later readings with that normal.
 
+<p align="center">
+  <img src="figures/flag_counts.png" width="500">
+  <br>
+  <em>Figure 1: Quality of SST estimatess using flags</em>
+</p>
+
 We cleaned the data with three filters. First, we kept only readings with quality flag 5, meaning both the temperature estimate and its uncertainty are within the expected range, which keeps 95.1% of readings. Second, we kept only readings whose standard uncertainty (`err_sst1`) is at most 0.3 K, which removes a further 0.20% where the fit was unreliable, including a short episode in one drifter in March 2011 where the fitted temperature was physically impossible. Third, we kept only `sst1` between 2 and 32 °C, limits we chose for plausibility, which removes 510 readings (about 0.03%) from three drifters, such as readings of 43.7 °C. After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain.
 
 ## 5. Initial Analysis
 
-The first step of our analysis was to investigate the availability of sufficient data to test our solution. We plotted the number of hourly observations obtained each year. This revealed an average number of observations ranging from approximately 40,000 - 10,000 observations per year; the highest number of observations coming from 2009 and 2011 (approx. > 140,000 observations). These findings were found to positively correlate with the number of drifters in the region, as obtained from an accompanying graph showing the number of drifters each year. The shape of these graphs allowed us to select a split for our data; pre-2014 (for our baseline and historical data, as this contains the majority of our observations) and post-2014 (for our testing). As mentioned in the section above, this data was concluded to be reliable as per observation of the corresponding sst flags (the vast majority of which, rated a 5 for best quality).
+The first step of our analysis was to investigate the availability of sufficient data to test our solution. We plotted the number of hourly observations obtained each year. This revealed an average number of observations ranging from approximately 40,000 - 10,000 observations per year; the highest number of observations coming from 2009 and 2011 (approx. > 140,000 observations).
+<p align="center">
+  <img src="figures/coverage_by_year.png" width="500">
+  <br>
+  <em>Figure 1: Observations by year</em>
+</p>
 
-The next step would be to determine whether we had enough coverage of our selected region. A data density map of the region showed us a relatively high coverage all around the landmass of Japan within the region. This accompanied by a heatmap of SST confirmed our ability to investigate entirety of our box with very few sections missing data. The heatmap also helped us visualize the relatively high temperature of the current along the Eastern coast of Japan. This finding would help us infer a method of investigating the warming and movement of the current (to be developed under Proposed Method). 
 
-The final step was to look at the SST and anomaly readings themselves. By extracting drifter data and grouping observations by year, we were able to analyze the seasonal changes in temperature; with all data depicting lower average SST from January to May, and significant rises between June and October (August-September being the warmest period). This data poses useful as we can infer an expected rise/drop in SST given a particular time of year and can help detect anomalous readings. Average annual anomaly data suggests lower but more fluctuating anomaly pre-2014 and larger but more consistent anomaly post-2014. This may be relevant for future quality control measures when testing our solution, e.g, accounting for high variance or bias.
+These findings were found to positively correlate with the number of drifters in the region, as obtained from an accompanying graph showing the number of drifters each year. The shape of these graphs allowed us to select a split for our data; pre-2014 (for our baseline and historical data, as this contains the majority of our observations) and post-2014 (for our testing). As mentioned in the section above, this data was concluded to be reliable as per observation of the corresponding sst flags (the vast majority of which, rated a 5 for best quality).
+
+The next step would be to determine whether we had enough coverage of our selected region. A data density map of the region showed us a relatively high coverage all around the landmass of Japan within the region.
+<p align="center">
+   <img src="figures/data_density.png" width="45%">
+   <img src="figures/turbo_heatmap.png" width="45%">
+<br>
+   <em>Figure 2: Data Density Map (Left) and SST Heat Map (Right)</em>
+</p>
+This accompanied by a heatmap of SST confirmed our ability to investigate entirety of our box with very few sections missing data. The heatmap also helped us visualize the relatively high temperature of the current along the Eastern coast of Japan. This finding would help us infer a method of investigating the warming and movement of the current (to be developed under Proposed Method). 
+
+The final step was to look at the SST and anomaly readings themselves. By extracting drifter data and grouping observations by year, we were able to analyze the seasonal changes in temperature; with all data depicting lower average SST from January to May, and significant rises between June and October (August-September being the warmest period). 
+
+This data poses useful as we can infer an expected rise/drop in SST given a particular time of year and can help detect anomalous readings. Average annual anomaly data suggests lower but more fluctuating anomaly pre-2014 and larger but more consistent anomaly post-2014. This may be relevant for future quality control measures when testing our solution, e.g, accounting for high variance or bias.
 
 ## 6. Proposed Method
 
