@@ -1,6 +1,7 @@
 # Project Proposal: Explaining Marine Temperature Extremes in the Kuroshio 
 
 **Group:** [Group 9]
+
 **Members:** Kexi Zhang, Lefika Kauta, Zinke Le, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo
 
 ## 1. Project Overview
@@ -36,7 +37,7 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 ### Background and Previous Research
 
-The Kuroshio carries warm water northeastward along southern Japan. Changes in its path can affect coastal sea-surface temperature. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025. It was the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3°C above the historical average and sometimes reached anomalies of 5°C (Sugimoto, 2025). Therefore, unusually warm water may result from current transport, local air-sea heating, or both.
+The Kuroshio carries warm water northeastward along southern Japan. Changes in its path can affect coastal sea surface temperature. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025. It was the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3°C above the historical average and sometimes reached anomalies of 5°C (Sugimoto, 2025). Therefore, unusually warm water may result from current transport, local air-sea heating, or both.
 
 Most temperature alerts compare a fixed location with its historical average. This shows where warming occurs but does not clearly explain why. GDP drifters provide a different view because they record position, velocity and near-surface temperature while moving with the water (Elipot et al., 2016; Elipot et al., 2022a).
 
@@ -44,11 +45,11 @@ Our project uses the non-diurnal temperature variable `sst1`. Each reading is co
 
 ### Why This Matters
 
-Current-driven warming may behave differently from warming caused by local weather. Identifying the likely cause can make a temperature alert easier to understand. However, our tool will not forecast currents or calculate economic losses.
+Current-driven warming can behave differently from warming associated with local atmospheric conditions, particularly in its persistence and depth. Distinguishing between these mechanisms can therefore provide more informative context for interpreting a temperature alert than simply identifying that unusually warm conditions are present.
 
-Changes in temperature and ocean currents can affect fishing grounds, fuel costs and aquaculture conditions. The Fisheries Agency of Japan (2025) reports that marine environmental changes are already affecting fishing, aquaculture and coastal businesses.
+This distinction is particularly relevant to marine-dependent industries. Changes in ocean temperature and currents can affect fishing grounds, operating conditions and aquaculture activities. The Fisheries Agency of Japan (2025) reports that changes in the marine environment are already affecting fisheries, aquaculture and coastal businesses.
 
-Kushimoto is one example within our study region. The town produces around 1,085 tonnes of farmed Pacific bluefin tuna and 1,131 tonnes of red sea bream. Their reported production values are ¥4.101 billion and ¥867 million respectively (Wakayama Prefecture, 2022). These figures do not prove that warm events cause economic losses. Instead, they show why clearer ocean-temperature information may be useful for communities that depend on marine industries.
+Kushimoto, within our study region, provides a relevant case study. The town produces around 1,085 tonnes of farmed Pacific bluefin tuna and 1,131 tonnes of red sea bream, with reported production values of approximately ¥4.101 billion and ¥867 million, respectively (Wakayama Prefecture, 2022). These figures do not establish a causal relationship between temperature extremes and economic losses. Instead, they illustrate the scale of marine industries potentially exposed to changing ocean conditions and the value of providing clearer information about the mechanisms behind temperature extremes.
 
 ## 4. Data and Study Region
 
