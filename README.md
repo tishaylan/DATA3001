@@ -53,13 +53,11 @@ Kushimoto, within our study region, provides a relevant case study. The town pro
 
 ## 4. Data and Study Region
 
-All groups will use the **Global Drifter Program (GDP)** dataset. Describe how your group will use it.
-
-* **Region:** [Define your selected geographic region]
-* **Time period:** [Start year/date – end year/date]
-* **Variables:** [Relevant variables, e.g. location, velocity, SST]
-* **Observations:** [Number of observations/drifters, if known]
-* **Selection:** [Explain any filtering or selection criteria]
+- **Region:** Kuroshio and its Extension, 130–150°E and 28–40°N
+- **Time period:** 2003–2022, with 2003–2014 used as the historical baseline and 2015–2022 used for testing
+- **Variables:** Longitude, latitude, velocity, fitted non-diurnal sea surface temperature (`sst1`) and associated quality/uncertainty variables
+- **Observations:** 1,701,931 hourly readings from 831 drifters before cleaning
+- **Selection:** Drifter observations within the study region are filtered using temperature quality, uncertainty and plausibility criteria
 
 Our group has chosen the Kuroshio and its Extension, 130–150°E and 28–40°N, and selected the drifter data by longitude and latitude. The region contains 1,701,931 hourly readings from 831 drifters. The archive runs from March 1990 to October 2022, but only 1.25% of readings are from before 2003, so we use 2003–2022 (2022 ends on 31 October). Our analysis uses the fitted non-diurnal sea surface temperature (`sst1`), which removes the daily day–night cycle so that it reflects changes over several days. We use it to build a normal temperature for each 1° square and time of year from 2003–2014, and compare later readings with that normal.
 
@@ -75,19 +73,21 @@ The final step was to look at the SST and anomaly readings themselves. By extrac
 
 ## 6. Proposed Method
 
-Describe what your group plans to do with the data.
+1. **Data preparation:** We will use hourly GDP drifter observations within the Kuroshio study region and apply quality-control filters to temperature and velocity data. A seasonal normal will be estimated for each 1° grid cell and time of year using the 2003–2014 baseline period. Temperature anomalies will then be calculated as the difference between each observation and its corresponding seasonal normal.
 
-1. **Data preparation:** [What will you clean/filter/transform?]
-2. **Analysis/model:** [What methods will you use?]
-3. **Baseline/comparison:** [What will you compare against, if applicable?]
-4. **Evaluation:** [How will you determine whether your approach works?]
-5. **Final product:** [What will the user see, learn, or be able to do?]
+2. **Analysis/model:** We will first detect unusually warm conditions using the temperature anomaly. For detected events, changes in temperature along each drifter's path will be separated into two components: warming associated with movement into warmer water ("carried in") and warming that occurs along the drifter's path ("formed along the path"). We will also examine whether the dominant component at the time of detection is associated with the subsequent duration of the warm event.
 
+3. **Baseline/comparison:** The anomaly-based detector will be compared with a simple raw-temperature threshold to determine whether accounting for location and season improves detection. The main historical baseline will use 2003–2014 data, with 2015–2022 reserved for testing.
+
+4. **Evaluation:** We will evaluate detection performance on the held-out test period and examine whether formed-along-path warming is consistent with ERA5 atmospheric heat-flux data. Independent satellite SST data from Himawari-8 may also be used to check detected events. Drifter coverage will be assessed to identify where and when the detector has sufficient observational support.
+
+5. **Final product:** The final product will be a transparent monitoring tool that reports the temperature anomaly, the likely dominant warming mechanism, event persistence and available drifter coverage. It is intended as a monitoring and interpretation aid rather than an operational forecasting system.
+   
 ## 7. Expected Outcomes
 
-* [Expected finding/output 1]
-* [Expected finding/output 2]
-* [Expected finding/output 3]
+- A tested anomaly-based method for detecting unusually warm sea surface temperatures relative to the normal conditions for each location and time of year.
+- A transparent explanation of whether detected warming is more consistent with heat carried in by ocean currents or warming formed along the drifter's path, together with an assessment of how the dominant mechanism relates to event persistence.
+- A spatial and temporal coverage assessment showing where GDP drifter observations are sufficient to support reliable detection, allowing users to interpret alerts in the context of the available data.
 
 ## 8. Scope and Limitations
 
