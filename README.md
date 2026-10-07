@@ -39,7 +39,7 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 The Kuroshio carries warm water northeastward along southern Japan, and changes in its path can affect coastal sea surface temperatures. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025, making it the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3°C above the historical average and sometimes reached anomalies of 5°C (Sugimoto, 2025). These unusually warm conditions may result from current-driven heat transport, local air-sea heating, or a combination of both. Previous research further suggests that transport-driven marine heatwaves can persist longer and extend deeper than those driven primarily by air-sea heat exchange (Zhao et al., 2026).
 
-Most temperature alerts compare a fixed location with its historical average. This shows where warming occurs but does not clearly explain why. GDP drifters provide a different view because they record position, velocity and near-surface temperature while moving with the water (Elipot et al., 2016; Elipot et al., 2022a).
+Existing marine heatwave monitoring tools, such as the Marine Heatwave Tracker and NOAA Coral Reef Watch's Marine Heatwave Watch, use gridded sea surface temperature data to identify unusually warm conditions (Schlegel, n.d.; NOAA Coral Reef Watch, n.d.). While these tools are useful for showing where warming occurs, they do not directly explain whether the heat was transported into a region by ocean currents or formed locally. GDP drifters provide a different perspective because they record position, velocity and near-surface temperature while moving with the water (Elipot et al., 2016; Elipot et al., 2022a).
 
 Our project uses the non-diurnal temperature variable `sst1`. Each reading is compared with a seasonal normal for the same 1° grid cell, calculated from 2003-2014 data. ERA5 weather and heat-flux data are used to check whether an anomaly is consistent with local atmospheric heating (Copernicus Climate Change Service, 2018). Our dataset contains around 1.70 million hourly readings from 831 drifters. This provides enough data to test the detector, although coverage changes between years and locations.
 
@@ -122,6 +122,10 @@ Elipot, S., Sykulski, A., Lumpkin, R., Centurioni, L. & Pazos, M. (2022b). *Hour
 Fisheries Agency of Japan. (2025). *Impacts of marine environmental change on fisheries and aquaculture*. Ministry of Agriculture, Forestry and Fisheries, Japan. Accessed 7 October 2026.
 
 Japan Meteorological Agency. (2025). *Kuroshio Large Meander portal: August 2017 to April 2025*. Japan Meteorological Agency. Accessed 7 October 2026.
+
+NOAA Coral Reef Watch. (n.d.). *Daily Global 5-km Satellite Marine Heatwave Watch*. NOAA Coral Reef Watch. Accessed 7 October 2026.
+
+Schlegel, R. W. (n.d.). *Marine Heatwave Tracker*. Accessed 7 October 2026.
 
 Sugimoto, S. (2025). Marine heatwave off Tokai, Japan, attributed to the Kuroshio Large Meander Path, and an associated increase in summer rainfall over Japan. *Journal of Oceanography* **81**, 63-79. doi:10.1007/s10872-024-00741-9.
 
