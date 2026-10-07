@@ -21,10 +21,10 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 ### Research Questions
 
-* **RQ1:** Using only past data, can an anomaly detector flag temperature extremes better than a simple raw-temperature threshold?
-* **RQ2:** When the temperature rises above normal, can we tell from drifter data whether the drifter moved into warmer water or the water itself got warmer, and is this consistent with ERA5 weather data?
-* **RQ3:** At the moment an alarm goes off, is the dominant cause (carried in or water got warmer) associated with how long the warm event lasts?
-* **RQ4:** Where, and how often, are there enough drifters to support detection?
+* **RQ1 – Detection:** Using only historical data, can an anomaly-based detector identify temperature extremes more effectively than a simple raw-temperature threshold?
+* **RQ2 – Explanation:** When temperature rises above normal, can drifter data distinguish whether the observed warming was carried into the region by ocean currents or formed along the drifter's path, and is the latter consistent with ERA5 weather data?
+* **RQ3 – Persistence:** Is the dominant cause identified when an alarm is triggered associated with the subsequent duration of the warm event?
+* **RQ4 – Coverage:** Where, and how often, is drifter coverage sufficient to support reliable temperature-extreme detection?
 
 ### Objectives
 
