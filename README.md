@@ -127,4 +127,4 @@ Sugimoto, S. (2025). Marine heatwave off Tokai, Japan, attributed to the Kuroshi
 
 Wakayama Prefecture. (2022). *Kushimoto Regional Comprehensive Fisheries Infrastructure Development Plan*. Wakayama Prefecture. Accessed 7 October 2026.
 
-Zhao, Z., Holbrook, N. J., Capotondi, A., et al. (2026). Toward a mechanistic characterisation of marine heatwaves. Scientific Reports 16, 11092. doi:10.1038/s41598-026-40354-4.
+Zhao, Z., Holbrook, N. J., Capotondi, A., et al. (2026). Toward a mechanistic characterisation of marine heatwaves. *Scientific Reports* **16**, 11092. doi:10.1038/s41598-026-40354-4.
