@@ -37,7 +37,7 @@ The tool is a transparent monitoring aid, not a black-box forecast. It will also
 
 ### Background and Previous Research
 
-The Kuroshio carries warm water northeastward along southern Japan. Changes in its path can affect coastal sea surface temperature. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025. It was the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3°C above the historical average and sometimes reached anomalies of 5°C (Sugimoto, 2025). Therefore, unusually warm water may result from current transport, local air-sea heating, or both.
+The Kuroshio carries warm water northeastward along southern Japan, and changes in its path can affect coastal sea surface temperatures. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025, making it the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3°C above the historical average and sometimes reached anomalies of 5°C (Sugimoto, 2025). These unusually warm conditions may result from current-driven heat transport, local air-sea heating, or a combination of both. Previous research further suggests that transport-driven marine heatwaves can persist longer and extend deeper than those driven primarily by air-sea heat exchange (Zhao et al., 2026).
 
 Most temperature alerts compare a fixed location with its historical average. This shows where warming occurs but does not clearly explain why. GDP drifters provide a different view because they record position, velocity and near-surface temperature while moving with the water (Elipot et al., 2016; Elipot et al., 2022a).
 
@@ -126,3 +126,5 @@ Japan Meteorological Agency. (2025). *Kuroshio Large Meander portal: August 2017
 Sugimoto, S. (2025). Marine heatwave off Tokai, Japan, attributed to the Kuroshio Large Meander Path, and an associated increase in summer rainfall over Japan. *Journal of Oceanography* **81**, 63-79. doi:10.1007/s10872-024-00741-9.
 
 Wakayama Prefecture. (2022). *Kushimoto Regional Comprehensive Fisheries Infrastructure Development Plan*. Wakayama Prefecture. Accessed 7 October 2026.
+
+Zhao, Z., Holbrook, N. J., Capotondi, A., et al. (2026). Toward a mechanistic characterisation of marine heatwaves. Scientific Reports 16, 11092. doi:10.1038/s41598-026-40354-4.
