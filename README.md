@@ -1,7 +1,9 @@
-# Project Proposal: [Project Title]
+# Project Proposal: Explaining Marine Temperature Extremes in the Kuroshio 
 
-**Group:** Group 9
-**Members:** Mohammed Alketbi, Lefika Kauta, [Name 3], [Name 4]
+**Group:** [Group name / Group 9]
+**Members:** Kexi Zhang, Lefika Kauta, Zinke Le, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo
+
+## 1. Project Overview
 
 ## 1. Project Overview
 
