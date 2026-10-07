@@ -2,7 +2,7 @@
 
 **Group:** [Group 9]
 
-**Members:** Kexi Zhang, Lefika Kauta, Zinke Le, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo
+**Members:** Kexi Zhang, Lefika Kauta, Xinke Li, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo
 
 ## 1. Project Overview
 
