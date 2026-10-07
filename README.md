@@ -101,14 +101,16 @@ From our proposed method, we may face a challenge when it comes to determining w
 
 ## 9. Timeline and Group Plan
 
-| Week  | Phase          | Output         | Responsibility |
-| ----- | -------------- | -------------- | -------------- |
-| 1–2   | Selecting region and problem        | chosen project problem and region corresponding to problem       | Group    |
-| 3–4   | Research and preprocessing        | Background information on region, detailed analysis of data and possible solution       | [Member(s)]    |
-| 5–6   | Testing proposed method and producing posters        | initial results/findings of first solution attempt, posters containing analysis of problem and steps taken       | [Member(s)]    |
-| 7–8   | [Phase]        | [Output]       | [Member(s)]    |
-| 9–10  | [Phase]        | [Output]       | [Member(s)]    |
-| 11–12 | [Finalisation] | [Final output] | [Group]        |
+| Week | Milestone | Main work | Responsibility |
+| ----- | --------- | --------- | -------------- |
+| 1–2 | Project selection | Select the project problem and Kuroshio study region; conduct initial data exploration and background research | Group |
+| 3–4 | Proposal / README | Complete data preprocessing and initial analysis; finalise background research and develop the proposed method | Group |
+| 5 | Poster session | Prepare the project poster using proposal and initial-analysis results; collect feedback from teaching staff and peers | Group |
+| 6–7 | Method development and testing | Implement and test the anomaly detector and carried-in vs formed-along-path analysis; continue research and interpretation | Lefika Kauta, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo (analysis); Kexi Zhang, Zinke Le (research and interpretation) |
+| 8 | Evaluation | Evaluate detection performance, event persistence, ERA5/Himawari checks and drifter coverage | Lefika Kauta, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo |
+| 9 | Results and report drafting | Produce final results and figures; interpret findings and draft written content | Group |
+| 10 | Presentation | Finalise and deliver the group presentation | Group |
+| Exam period | Final report | Complete the final report and project documentation | Group |
 
 ## References
 
