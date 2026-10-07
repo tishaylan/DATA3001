@@ -1,9 +1,7 @@
 # Project Proposal: [Project Title]
 
-**Group:** [Group name / group number]
-**Members:** Mohammed Alketbi, [Name 2], [Name 3], [Name 4]
-
-## 1. Project Overview
+**Group:** Group 9
+**Members:** Mohammed Alketbi, Lefika Kauta, [Name 3], [Name 4]
 
 ## 1. Project Overview
 
@@ -75,6 +73,12 @@ Show that you have explored the data and that your proposed project is feasible.
 **Figure 1.** [Brief description.]
 
 [Briefly describe the key findings from your initial analysis and how they motivate the project.]
+
+The first step of our analysis was to investigate the availability of sufficient data to test our solution. We plotted the number of hourly observations obtained each year. This revealed an average number of observations ranging from approximately 40,000 - 10,000 observations per year; the highest number of observations coming from 2009 and 2011 (approx. > 140,000 observations). These findings were found to positively correlate with the number of drifters in the region, as obtained from an accompanying graph showing the number of drifters each year. The shape of these graphs allowed us to select a split for our data; pre-2014 (for our baseline and historical data, as this contains the majority of our observations) and post-2014 (for our testing). As mentioned in the section above, this data was concluded to be reliable as per observation of the corresponding sst flags (the vast majority of which, rated a 5 for best quality).
+
+The next step would be to determine whether we had enough coverage of our selected region. A data density map of the region showed us a relatively high coverage all around the landmass of Japan within the region. This accompanied by a heatmap of SST confirmed our ability to investigate entirety of our box with very few sections missing data. The heatmap also helped us visualize the relatively high temperature of the current along the Eastern coast of Japan. This finding would help us infer a method of investigating the warming and movement of the current (to be developed under Proposed Method). 
+
+The final step was to look at the SST and anomaly readings themselves. By extracting drifter data and grouping observations by year, we were able to analyze the seasonal changes in temperature; with all data depicting lower average SST from January to May, and significant rises between June and October (August-September being the warmest period). This data poses useful as we can infer an expected rise/drop in SST given a particular time of year and can help detect anomalous readings. Average annual anomaly data suggests lower but more fluctuating anomaly pre-2014 and larger but more consistent anomaly post-2014. This may be relevant for future quality control measures when testing our solution, e.g, accounting for high variance or bias.
 
 ## 6. Proposed Method
 
