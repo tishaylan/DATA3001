@@ -93,11 +93,6 @@ The final step was to look at the SST and anomaly readings themselves. By extrac
 
 Briefly define what your group can realistically accomplish.
 
-* [What is included?]
-* [What is outside the scope?]
-* [Important assumptions or limitations]
-* [Potential data/technical challenges]
-
 Majority of the data we'll be using comes from the Global Drifters Program Dataset which contributes several caveats to consider. Firstly, even after filtering for drifters specific to our region, the GDP dataset still yields over 1 million observations. This makes certain computation very time-consuming and demanding on our local memory. To mitigate this, we have thought to save data locally but even still, some files are too large to be pushed into the repository and require other means of sharing/tracking. 
 
 Within the GDP dataset, we must also acknowledge that the SST data we have are not live readings and rather fitted models; therefore, they may also carry some bias of their own and must not be treated as raw readings. Furthermore, determining the cause of the unusual SST detections may require consideration of factors such as cloud cover, rainfall, winds, etc. We have decided that we will make use of the ERA5 Reanalysis Datasets, which give us access to more external features and data that may be useful to our research. For the sake of this problem, we will not look into finding all the factors that may play a role in unusual readings (as that would be too complex due to time constraints and limited experience with geography and meteorology) and rather focus on the variables is provided by GDP and ERA5. Note that the usage of an external dataset may also add more difficulty as we are not explicitly provided with documentation and functions similar to that of GDP datasets.
