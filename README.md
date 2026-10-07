@@ -98,13 +98,19 @@ Briefly define what your group can realistically accomplish.
 * [Important assumptions or limitations]
 * [Potential data/technical challenges]
 
+Majority of the data we'll be using comes from the Global Drifters Program Dataset which contributes several caveats to consider. Firstly, even after filtering for drifters specific to our region, the GDP dataset still yields over 1 million observations. This makes certain computation very time-consuming and demanding on our local memory. To mitigate this, we have thought to save data locally but even still, some files are too large to be pushed into the repository and require other means of sharing/tracking. 
+
+Within the GDP dataset, we must also acknowledge that the SST data we have are not live readings and rather fitted models; therefore, they may also carry some bias of their own and must not be treated as raw readings. Furthermore, determining the cause of the unusual SST detections may require consideration of factors such as cloud cover, rainfall, winds, etc. We have decided that we will make use of the ERA5 Reanalysis Datasets, which give us access to more external features and data that may be useful to our research. For the sake of this problem, we will not look into finding all the factors that may play a role in unusual readings (as that would be too complex due to time constraints and limited experience with geography and meteorology) and rather focus on the variables is provided by GDP and ERA5. Note that the usage of an external dataset may also add more difficulty as we are not explicitly provided with documentation and functions similar to that of GDP datasets.
+
+From our proposed method, we may face a challenge when it comes to determining whether we can trust our method of determining whether the current has shifted paths or been heated locally, as there may be several instances whereby it is a mix of both. This would require that we research the key features of localized heating and path shifting and then attribute some sort of metric score to the level of contribution either factor had to play in the anomalous reading.
+
 ## 9. Timeline and Group Plan
 
 | Week  | Phase          | Output         | Responsibility |
 | ----- | -------------- | -------------- | -------------- |
-| 1–2   | [Phase]        | [Output]       | [Member(s)]    |
-| 3–4   | [Phase]        | [Output]       | [Member(s)]    |
-| 5–6   | [Phase]        | [Output]       | [Member(s)]    |
+| 1–2   | Selecting region and problem        | chosen project problem and region corresponding to problem       | Group    |
+| 3–4   | Research and preprocessing        | Background information on region, detailed analysis of data and possible solution       | [Member(s)]    |
+| 5–6   | Testing proposed method and producing posters        | initial results/findings of first solution attempt, posters containing analysis of problem and steps taken       | [Member(s)]    |
 | 7–8   | [Phase]        | [Output]       | [Member(s)]    |
 | 9–10  | [Phase]        | [Output]       | [Member(s)]    |
 | 11–12 | [Finalisation] | [Final output] | [Group]        |
