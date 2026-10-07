@@ -75,7 +75,7 @@ The first step of our analysis was to investigate the availability of sufficient
 <p align="center">
   <img src="figures/coverage_by_year.png" width="500">
   <br>
-  <em>Figure 1: Observations by year</em>
+  <em>Figure 2: Observations by year</em>
 </p>
 
 
@@ -86,13 +86,21 @@ The next step would be to determine whether we had enough coverage of our select
    <img src="figures/data_density.png" width="45%">
    <img src="figures/turbo_heatmap.png" width="45%">
 <br>
-   <em>Figure 2: Data Density Map (Left) and SST Heat Map (Right)</em>
+   <em>Figure 3: Data Density Map (Left) and SST Heat Map (Right)</em>
 </p>
 This accompanied by a heatmap of SST confirmed our ability to investigate entirety of our box with very few sections missing data. The heatmap also helped us visualize the relatively high temperature of the current along the Eastern coast of Japan. This finding would help us infer a method of investigating the warming and movement of the current (to be developed under Proposed Method). 
 
 The final step was to look at the SST and anomaly readings themselves. By extracting drifter data and grouping observations by year, we were able to analyze the seasonal changes in temperature; with all data depicting lower average SST from January to May, and significant rises between June and October (August-September being the warmest period). 
+<p align="center">
+  <img src="figures/sst1_years/sst1_2010.png" width="500"><br>
+  <img src="figures/avg_sst1_years/sst1_2010.png" width="500"><br>
+  <em>Figure 4: Recorded drifter SST [2010] (above), Average SST [2010] (bottom)</em>
+</p>
 
 This data poses useful as we can infer an expected rise/drop in SST given a particular time of year and can help detect anomalous readings. Average annual anomaly data suggests lower but more fluctuating anomaly pre-2014 and larger but more consistent anomaly post-2014. This may be relevant for future quality control measures when testing our solution, e.g, accounting for high variance or bias.
+
+![Figure 5: Average annual SST by year](figures/sst_smooth_years/avg_sst_per_year.png)
+*Figure 5: Average annual SST by year*
 
 ## 6. Proposed Method
 
