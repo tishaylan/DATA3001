@@ -1,6 +1,6 @@
 # Project Proposal: Explaining Marine Temperature Extremes in the Kuroshio 
 
-**Group:** [Group 9]
+**Group:** Group 9
 
 **Members:** Kexi Zhang, Lefika Kauta, Xinke Li, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo
 
