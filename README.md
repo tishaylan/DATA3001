@@ -1,112 +1,168 @@
-# Project Proposal: [Project Title]
+# Project Proposal: Explaining Marine Temperature Extremes in the Kuroshio 
 
-**Group:** [Group name / group number]
-**Members:** [Name 1], [Name 2], [Name 3], [Name 4]
+**Group:** Group 9
+
+**Members:** Kexi Zhang, Lefika Kauta, Xinke Li, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo
 
 ## 1. Project Overview
 
-## 1. Project Overview
-
-Marine temperature alerts usually tell us that a place is unusually warm, but not why. In the Kuroshio region, warm water can appear because the current carries it in from elsewhere, because the sea surface heats locally through the air above it, or through a mix of both. The cause matters, because warm water carried in by a current may last longer than local heating, which changes what fisheries, aquaculture operators and coastal communities should expect.
+Marine temperature alerts usually tell us that a place is unusually warm, but not why. In the Kuroshio region, warm water can appear because the current carries it in from elsewhere, because the sea surface heats locally through the air above it, or through a mix of both. The cause matters because warm water carried in by a current may persist longer than locally generated warming, affecting how fisheries, aquaculture operators and coastal communities interpret and respond to these events.
 
 We propose a monitoring tool that follows drifting ocean buoys from the Global Drifter Program through the Kuroshio region. For each new hourly reading, it will:
 
 1. compare the buoy's temperature with what is normal for that place and time of year,
 2. flag the reading if it is unusually warm, and
-3. estimate how much of the warming came from the buoy moving into warmer water, and how much from the water itself changing along the buoy's path.
+3. estimate how much of the warming was carried in as the buoy moved into warmer water, and how much formed along the buoy's path.
 
-The tool is a transparent monitoring aid, not a black-box forecast. It will also report how many drifters are nearby, so users know how much to trust each alert.
+The tool is a transparent monitoring aid, not a black-box forecast. It will also report how many drifters are nearby to indicate how well each alert is supported by available observations.
 
 **Scope.** We use near-surface temperature and velocity data from the drifters, and we test the tool by replaying past data as if it were arriving live. We do not claim to predict ocean currents, estimate economic losses, or provide an operational warning service.
-
-
-
 
 ## 2. Research Questions and Objectives
 
 ### Research Questions
 
-* **RQ1:** Can an anomaly detector flag extremes as data arrives?
-* **RQ2:** can anomaly growth be split into “carried in” vs “changed along the path” from drifter data alone?
-* **RQ3:** Is the dominant contribution at alarm time associated with even duration?
-* **RQ4:** Where, and how often, can the array support detection?
+* **RQ1 – Detection:** Using only historical data, can an anomaly-based detector identify temperature extremes more effectively than a simple raw-temperature threshold?
+* **RQ2 – Explanation:** When temperature rises above normal, can drifter data distinguish whether the observed warming was carried into the region by ocean currents or formed along the drifter's path, and is the latter consistent with ERA5 weather data?
+* **RQ3 – Persistence:** Is the dominant cause identified when an alarm is triggered associated with the subsequent duration of the warm event?
+* **RQ4 – Coverage:** Where, and how often, is drifter coverage sufficient to support reliable temperature-extreme detection?
 
 ### Objectives
 
-* [Objective 1]
-* [Objective 2]
-* [Objective 3]
+* Develop and evaluate an anomaly-based detector for identifying unusually warm sea surface temperatures from hourly GDP drifter data.
+* Distinguish whether detected warming is more consistent with heat carried in by ocean currents or warming formed along the drifter's path, and assess whether the identified cause is associated with event persistence.
+* Assess the spatial and temporal coverage of GDP drifters to determine where and when the proposed detection approach can be reliably applied.
 
 ## 3. Background and Significance
 
-Explain:
+### Background and Previous Research
 
-* What is the problem?
-* Why is it important?
-* Who or what is affected?
-* What existing studies or solutions address this problem?
-* What gap or opportunity does your project address?
+The Kuroshio carries warm water northeastward along southern Japan, and changes in its path can affect coastal sea surface temperatures. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025, making it the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3°C above the historical average and sometimes reached anomalies of 5°C (Sugimoto, 2025). These unusually warm conditions may result from current-driven heat transport, local air-sea heating, or a combination of both. Previous research further suggests that transport-driven marine heatwaves can persist longer and extend deeper than those driven primarily by air-sea heat exchange (Zhao et al., 2026).
 
-[Background, motivation, and relevant existing work.]
+Existing marine heatwave monitoring tools, such as the Marine Heatwave Tracker and NOAA Coral Reef Watch's Marine Heatwave Watch, use gridded sea surface temperature data to identify unusually warm conditions (Schlegel, n.d.; NOAA Coral Reef Watch, n.d.). While these tools are useful for showing where warming occurs, they do not directly explain whether the heat was transported into a region by ocean currents or formed locally. GDP drifters provide a different perspective because they record position, velocity and near-surface temperature while moving with the water (Elipot et al., 2016; Elipot et al., 2022a).
+
+Our project uses the non-diurnal temperature variable sst1. Each reading is compared with a seasonal normal for the same 1° grid cell, calculated from 2003–2014 data. ERA5 weather and heat-flux data are used to check whether the formed-in-place component is consistent with local atmospheric heating (Copernicus Climate Change Service, 2018). Our dataset contains around 1.70 million hourly readings from 831 drifters. This provides sufficient data to test the detector, although coverage varies between years and locations.
+
+### Why This Matters
+
+Current-driven warming can behave differently from warming associated with local atmospheric conditions, particularly in its persistence and depth. Distinguishing between these mechanisms can therefore provide more informative context for interpreting a temperature alert than simply identifying that unusually warm conditions are present.
+
+This distinction is particularly relevant to marine-dependent industries. Changes in ocean temperature and currents can affect fishing grounds, operating conditions and aquaculture activities. The Fisheries Agency of Japan (2025) reports that changes in the marine environment are already affecting fisheries, aquaculture and coastal businesses.
+
+Kushimoto, within our study region, provides a relevant case study. The town produces around 1,085 tonnes of farmed Pacific bluefin tuna and 1,131 tonnes of red sea bream, with reported production values of approximately ¥4.101 billion and ¥867 million, respectively (Wakayama Prefecture, 2022). These figures do not establish a causal relationship between temperature extremes and economic losses. Instead, they illustrate the scale of marine industries potentially exposed to changing ocean conditions and the value of providing clearer information about the mechanisms behind temperature extremes.
 
 ## 4. Data and Study Region
 
-All groups will use the **Global Drifter Program (GDP)** dataset. Describe how your group will use it.
+- **Region:** Kuroshio and its Extension, 130–150°E and 28–40°N
+- **Time period:** 2003–2022, with 2003–2014 used as the historical baseline and 2015–2022 used for testing
+- **Variables:** Longitude, latitude, velocity, fitted non-diurnal sea surface temperature (`sst1`) and associated quality/uncertainty variables
+- **Observations:** 1,701,931 hourly readings from 831 drifters before cleaning
+- **Selection:** Drifter observations within the study region are filtered using temperature quality, uncertainty and plausibility criteria
 
-* **Region:** [Define your selected geographic region]
-* **Time period:** [Start year/date – end year/date]
-* **Variables:** [Relevant variables, e.g. location, velocity, SST]
-* **Observations:** [Number of observations/drifters, if known]
-* **Selection:** [Explain any filtering or selection criteria]
+Our group has chosen the Kuroshio and its Extension, 130–150°E and 28–40°N, and selected the drifter data by longitude and latitude. The region contains 1,701,931 hourly readings from 831 drifters. The archive runs from March 1990 to October 2022, but only 1.25% of readings are from before 2003, so we use 2003–2022 (2022 ends on 31 October). Our analysis uses the fitted non-diurnal sea surface temperature (`sst1`), which removes the daily day–night cycle so that it reflects changes over several days. We use it to build a normal temperature for each 1° square and time of year from 2003–2014, and compare later readings with that normal.
 
-[Briefly explain why this region, time period, and subset of the data are appropriate for your research questions.]
+<p align="center">
+  <img src="figures/flag_counts.png" width="500">
+  <br>
+  <em>Figure 1: Quality of SST estimatess using flags</em>
+</p>
+
+We cleaned the data with three filters. First, we kept only readings with quality flag 5, meaning both the temperature estimate and its uncertainty are within the expected range, which keeps 95.1% of readings. Second, we kept only readings whose standard uncertainty (`err_sst1`) is at most 0.3 K, which removes a further 0.20% where the fit was unreliable, including a short episode in one drifter in March 2011 where the fitted temperature was physically impossible. Third, we kept only `sst1` between 2 and 32 °C, limits we chose for plausibility, which removes 510 readings (about 0.03%) from three drifters, such as readings of 43.7 °C. After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain.
 
 ## 5. Initial Analysis
 
-Show that you have explored the data and that your proposed project is feasible.
+The first step of our analysis was to investigate the availability of sufficient data to test our solution. We plotted the number of hourly observations obtained each year. This revealed an average number of observations ranging from approximately 40,000 - 10,000 observations per year; the highest number of observations coming from 2009 and 2011 (approx. > 140,000 observations).
+<p align="center">
+  <img src="figures/coverage_by_year.png" width="500">
+  <br>
+  <em>Figure 2: Observations by year</em>
+</p>
 
-[Include relevant figures, tables, maps, or visualisations.]
 
-**Figure 1.** [Brief description.]
+These findings were found to positively correlate with the number of drifters in the region, as obtained from an accompanying graph showing the number of drifters each year. The shape of these graphs allowed us to select a split for our data; pre-2014 (for our baseline and historical data, as this contains the majority of our observations) and post-2014 (for our testing). As mentioned in the section above, this data was concluded to be reliable as per observation of the corresponding sst flags (the vast majority of which, rated a 5 for best quality).
 
-[Briefly describe the key findings from your initial analysis and how they motivate the project.]
+The next step would be to determine whether we had enough coverage of our selected region. A data density map of the region showed us a relatively high coverage all around the landmass of Japan within the region.
+<p align="center">
+   <img src="figures/data_density.png" width="45%">
+   <img src="figures/turbo_heatmap.png" width="45%">
+<br>
+   <em>Figure 3: Data Density Map (Left) and SST Heat Map (Right)</em>
+</p>
+This accompanied by a heatmap of SST confirmed our ability to investigate entirety of our box with very few sections missing data. The heatmap also helped us visualize the relatively high temperature of the current along the Eastern coast of Japan. This finding would help us infer a method of investigating the warming and movement of the current (to be developed under Proposed Method). 
+
+The final step was to look at the SST and anomaly readings themselves. By extracting drifter data and grouping observations by year, we were able to analyze the seasonal changes in temperature; with all data depicting lower average SST from January to May, and significant rises between June and October (August-September being the warmest period). 
+<p align="center">
+  <img src="figures/sst1_years/sst1_2010.png" width="500"><br>
+  <img src="figures/avg_sst1_years/sst1_2010.png" width="500"><br>
+  <em>Figure 4: Recorded drifter SST [2010] (above), Average SST [2010] (bottom)</em>
+</p>
+
+This data poses useful as we can infer an expected rise/drop in SST given a particular time of year and can help detect anomalous readings. Average annual anomaly data suggests lower but more fluctuating anomaly pre-2014 and larger but more consistent anomaly post-2014. This may be relevant for future quality control measures when testing our solution, e.g, accounting for high variance or bias.
+
+![Figure 5: Average annual SST by year](figures/sst_smooth_years/avg_sst_per_year.png)
+*Figure 5: Average annual SST by year*
 
 ## 6. Proposed Method
 
-Describe what your group plans to do with the data.
+1. **Data preparation:** We will use hourly GDP drifter observations within the Kuroshio study region and apply quality-control filters to temperature and velocity data. A seasonal normal will be estimated for each 1° grid cell and time of year using the 2003–2014 baseline period. Temperature anomalies will then be calculated as the difference between each observation and its corresponding seasonal normal.
 
-1. **Data preparation:** [What will you clean/filter/transform?]
-2. **Analysis/model:** [What methods will you use?]
-3. **Baseline/comparison:** [What will you compare against, if applicable?]
-4. **Evaluation:** [How will you determine whether your approach works?]
-5. **Final product:** [What will the user see, learn, or be able to do?]
+2. **Analysis/model:** We will first detect unusually warm conditions using the temperature anomaly. For detected events, changes in temperature along each drifter's path will be separated into two components: warming associated with movement into warmer water ("carried in") and warming that occurs along the drifter's path ("formed along the path"). We will also examine whether the dominant component at the time of detection is associated with the subsequent duration of the warm event.
 
+3. **Baseline/comparison:** The anomaly-based detector will be compared with a simple raw-temperature threshold to determine whether accounting for location and season improves detection. The main historical baseline will use 2003–2014 data, with 2015–2022 reserved for testing.
+
+4. **Evaluation:** We will evaluate detection performance on the held-out test period and examine whether formed-along-path warming is consistent with ERA5 atmospheric heat-flux data. Independent satellite SST data from Himawari-8 may also be used to check detected events. Drifter coverage will be assessed to identify where and when the detector has sufficient observational support.
+
+5. **Final product:** The final product will be a transparent monitoring tool that reports the temperature anomaly, the likely dominant warming mechanism, event persistence and available drifter coverage. It is intended as a monitoring and interpretation aid rather than an operational forecasting system.
+   
 ## 7. Expected Outcomes
 
-* [Expected finding/output 1]
-* [Expected finding/output 2]
-* [Expected finding/output 3]
+- A tested anomaly-based method for detecting unusually warm sea surface temperatures relative to the normal conditions for each location and time of year.
+- A transparent explanation of whether detected warming is more consistent with heat carried in by ocean currents or warming formed along the drifter's path, together with an assessment of how the dominant mechanism relates to event persistence.
+- A spatial and temporal coverage assessment showing where GDP drifter observations are sufficient to support reliable detection, allowing users to interpret alerts in the context of the available data.
 
 ## 8. Scope and Limitations
 
 Briefly define what your group can realistically accomplish.
 
-* [What is included?]
-* [What is outside the scope?]
-* [Important assumptions or limitations]
-* [Potential data/technical challenges]
+Majority of the data we'll be using comes from the Global Drifters Program Dataset which contributes several caveats to consider. Firstly, even after filtering for drifters specific to our region, the GDP dataset still yields over 1 million observations. This makes certain computation very time-consuming and demanding on our local memory. To mitigate this, we have thought to save data locally but even still, some files are too large to be pushed into the repository and require other means of sharing/tracking. 
+
+Within the GDP dataset, we must also acknowledge that the SST data we have are not live readings and rather fitted models; therefore, they may also carry some bias of their own and must not be treated as raw readings. Furthermore, determining the cause of the unusual SST detections may require consideration of factors such as cloud cover, rainfall, winds, etc. We have decided that we will make use of the ERA5 Reanalysis Datasets, which give us access to more external features and data that may be useful to our research. For the sake of this problem, we will not look into finding all the factors that may play a role in unusual readings (as that would be too complex due to time constraints and limited experience with geography and meteorology) and rather focus on the variables is provided by GDP and ERA5. Note that the usage of an external dataset may also add more difficulty as we are not explicitly provided with documentation and functions similar to that of GDP datasets.
+
+From our proposed method, we may face a challenge when it comes to determining whether we can trust our method of determining whether the current has shifted paths or been heated locally, as there may be several instances whereby it is a mix of both. This would require that we research the key features of localized heating and path shifting and then attribute some sort of metric score to the level of contribution either factor had to play in the anomalous reading.
 
 ## 9. Timeline and Group Plan
 
-| Week  | Phase          | Output         | Responsibility |
-| ----- | -------------- | -------------- | -------------- |
-| 1–2   | [Phase]        | [Output]       | [Member(s)]    |
-| 3–4   | [Phase]        | [Output]       | [Member(s)]    |
-| 5–6   | [Phase]        | [Output]       | [Member(s)]    |
-| 7–8   | [Phase]        | [Output]       | [Member(s)]    |
-| 9–10  | [Phase]        | [Output]       | [Member(s)]    |
-| 11–12 | [Finalisation] | [Final output] | [Group]        |
+| Week | Milestone | Main work | Responsibility |
+| ----- | --------- | --------- | -------------- |
+| 1–2 | Project selection | Select the project problem and Kuroshio study region; conduct initial data exploration and background research | Group |
+| 3–4 | Proposal / README | Complete data preprocessing and initial analysis; finalise background research and develop the proposed method | Group |
+| 5 | Poster session | Prepare the project poster using proposal and initial-analysis results; collect feedback from teaching staff and peers | Group |
+| 6–7 | Method development and testing | Implement and test the anomaly detector and carried-in vs formed-along-path analysis; continue research and interpretation | Lefika Kauta, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo (analysis); Kexi Zhang, Xinke Li (research and interpretation) |
+| 8 | Evaluation | Evaluate detection performance, event persistence, ERA5/Himawari checks and drifter coverage | Lefika Kauta, Mohammed Rashed Ali Alshabbani Alketbi, Tishaylan Gungudoo |
+| 9 | Results and report drafting | Produce final results and figures; interpret findings and draft written content | Group |
+| 10 | Presentation | Finalise and deliver the group presentation | Group |
+| Exam period | Final report | Complete the final report and project documentation | Group |
 
 ## References
 
-[Add references to relevant studies, methods, and the Global Drifter Program dataset.]
+Copernicus Climate Change Service. (2018). *ERA5 hourly data on single levels*. Climate Data Store. doi:10.24381/cds.adbb2d47.
+
+Elipot, S., Lumpkin, R., Perez, R. C., Lilly, J. M., Early, J. J. & Sykulski, A. M. (2016). A global surface drifter data set at hourly resolution. *Journal of Geophysical Research: Oceans* **121**, 2937-2966. doi:10.1002/2016JC011716.
+
+Elipot, S., Sykulski, A., Lumpkin, R., Centurioni, L. & Pazos, M. (2022a). A dataset of hourly sea surface temperature from drifting buoys. *Scientific Data* **9**, 567. doi:10.1038/s41597-022-01670-2.
+
+Elipot, S., Sykulski, A., Lumpkin, R., Centurioni, L. & Pazos, M. (2022b). *Hourly location, current velocity, and temperature collected from Global Drifter Program drifters world-wide*. NOAA National Centers for Environmental Information. Dataset version 2.01.1. doi:10.25921/x46c-3620. Accessed 5 October 2026.
+
+Fisheries Agency of Japan. (2025). *Impacts of marine environmental change on fisheries and aquaculture*. Ministry of Agriculture, Forestry and Fisheries, Japan. Accessed 7 October 2026.
+
+Japan Meteorological Agency. (2025). *Kuroshio Large Meander portal: August 2017 to April 2025*. Japan Meteorological Agency. Accessed 7 October 2026.
+
+NOAA Coral Reef Watch. (n.d.). *Daily Global 5-km Satellite Marine Heatwave Watch*. NOAA Coral Reef Watch. Accessed 7 October 2026.
+
+Schlegel, R. W. (n.d.). *Marine Heatwave Tracker*. Accessed 7 October 2026.
+
+Sugimoto, S. (2025). Marine heatwave off Tokai, Japan, attributed to the Kuroshio Large Meander Path, and an associated increase in summer rainfall over Japan. *Journal of Oceanography* **81**, 63-79. doi:10.1007/s10872-024-00741-9.
+
+Wakayama Prefecture. (2022). *Kushimoto Regional Comprehensive Fisheries Infrastructure Development Plan*. Wakayama Prefecture. Accessed 7 October 2026.
+
+Zhao, Z., Holbrook, N. J., Capotondi, A., et al. (2026). Toward a mechanistic characterisation of marine heatwaves. *Scientific Reports* **16**, 11092. doi:10.1038/s41598-026-40354-4.
