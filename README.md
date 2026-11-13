@@ -128,6 +128,8 @@ Majority of the data we'll be using comes from the Global Drifters Program Datas
 
 Within the GDP dataset, we must also acknowledge that the SST data we have are not live readings and rather fitted models; therefore, they may also carry some bias of their own and must not be treated as raw readings. Furthermore, determining the cause of the unusual SST detections may require consideration of factors such as cloud cover, rainfall, winds, etc. We have decided that we will make use of the ERA5 Reanalysis Datasets, which give us access to more external features and data that may be useful to our research. For the sake of this problem, we will not look into finding all the factors that may play a role in unusual readings (as that would be too complex due to time constraints and limited experience with geography and meteorology) and rather focus on the variables is provided by GDP and ERA5. Note that the usage of an external dataset may also add more difficulty as we are not explicitly provided with documentation and functions similar to that of GDP datasets.
 
+The satellite reference (NOAA OISST, as served by CoastWatch ERDDAP) is missing 1,180 days, almost all in 1992–1998. We have not filled this gap; the seasonal normal and thresholds are fitted on the days that exist (see section 10 for details and for the check of how much this matters).
+
 From our proposed method, we may face a challenge when it comes to determining whether we can trust our method of determining whether the current has shifted paths or been heated locally, as there may be several instances whereby it is a mix of both. This would require that we research the key features of localized heating and path shifting and then attribute some sort of metric score to the level of contribution either factor had to play in the anomalous reading.
 
 ## 9. Timeline and Group Plan
@@ -142,6 +144,183 @@ From our proposed method, we may face a challenge when it comes to determining w
 | 9 | Results and report drafting | Produce final results and figures; interpret findings and draft written content | Group |
 | 10 | Presentation | Finalise and deliver the group presentation | Group |
 | Exam period | Final report | Complete the final report and project documentation | Group |
+
+## 10. Running the Pipeline
+
+**`notebooks/01_load_and_subset.ipynb`** has exactly four jobs: load the drifters, subset them
+to the box and study years, fetch OISST (and NCEP2, if `INCLUDE_FLUX = True`), and write the
+cleaned data plus `data_cache/manifest.json` (gitignored; nothing is committed). It needs no
+credentials and runs from a fresh clone. Settings live in one cell at the top (box, buffer, the
+drifter-count qualification rule, `INCLUDE_FLUX`) — nothing else in the notebook is specific to
+the Kuroshio box. Only the columns later steps actually need are loaded/cached: `id`, `time`,
+`lat`, `lon`, `sst1`, `flg_sst1`, `err_sst1`, `ve`, `vn`, `drogue_status`, `gap` (plus NCEP2's
+flux/wind variables) — `sst1` additionally has to be a plausible sea temperature (-2 to 35°C;
+outside that is a sensor fault, not real data; a check cell confirms this actually held in the
+cleaned table, not just that the filter claims to have dropped the right rows).
+
+Study years are chosen automatically from data availability: a year qualifies if its distinct
+drifter count in the box is at least `MIN_DRIFTER_FRACTION` (default 0.25) of the median
+yearly count, and at least 3 drifters either way. The study period starts at the first year of
+the *final unbroken run* of qualifying years (so an isolated early year followed by a gap
+doesn't win) and ends at the last year with any data. The baseline is every OISST/NCEP2 year
+available before the study starts; a warning prints if that comes out under 15 years. Re-runs
+reuse a cached file instead of re-downloading if it already covers the newly requested years
+(tracked in `data_cache/manifest.json`) — including the cleaned drifter data itself
+(`cleaned_gdp.parquet`, the only drifter cache kept; an earlier netCDF copy was dropped since
+nothing downstream read it), not just OISST and NCEP2.
+
+Typical run time is dominated by the NCEP2 fetch (one request per variable per year against
+NOAA's THREDDS server; a year that gets rate-limited falls back to a slower month-by-month
+download) — tens of minutes for a ~20-year range on a cold cache, seconds on a warm one.
+
+**`notebooks/00_explore.ipynb`** (optional) is every descriptive/exploratory graph that isn't
+needed to produce the cached files -- coverage by year, the study-region density map, SST/speed
+distributions, drogued vs undrogued, the seasonal SST and heat-flux cycles -- moved out of
+File 01 so that notebook stays to its four jobs. Reads only the already-cached files; doesn't
+write anything to `data_cache/`.
+
+**`notebooks/02_normal_and_extremes.ipynb`** fits the seasonal SST normal and percentile
+thresholds, detects extreme events (satellite reference list and causal live detection on
+drifters), and scores the detector. The normal/thresholds are refit every study year on an
+expanding window of OISST (the harmonic/trend variant is chosen once, on the baseline; each
+year's fit then uses every OISST day up to 31 December of the *previous* year, never its own
+or a later year's) — the aim is to approximate how a real-time detector would have been
+updated each year, not a single fit extrapolated forward for the whole 20-year study period.
+It needs notebook 01 to have run, reads only the cached files, and takes about 70 minutes.
+
+What it does, in order:
+
+1. **Normal and thresholds** (sections 2–3). Thresholds are stored as positive gaps from the
+   normal: a day is warm-extreme when its anomaly is above the warm gap, cold-extreme when it
+   is below minus the cold gap.
+2. **Satellite reference events** (section 4): the answer key. At least 5 days past the
+   threshold, gaps of up to 2 days merged, on a complete daily calendar. The notebook prints
+   events per cell per year, the longest events, and a per-year table
+   (`results/02_reference_events_by_year.csv`).
+3. **Drifter offset** (section 5): drifter minus OISST on the same day at the same position,
+   per 1-degree square and season, **fitted on the tune years only** and applied to all years.
+   A time-shift check asserts that the two agree best with no shift.
+4. **Live detection** (sections 6–7): causal run counting on the drifters, with severity. An
+   alarm rings the day a run first reaches k days past the line, and then **stays on through a
+   dip of up to 2 days** (below the line, or no data) without ringing a second time; a longer
+   dip switches it off. This is the same merge rule as the satellite answer key.
+5. **Scoring** (section 8), for our detector, a raw-temperature threshold and the old
+   drifter-only z-score detector, each at the setting picked on the tune years
+   (`results/02_detector_comparison.csv`, figure 8). The detection rate (RQ1) is taken over the
+   satellite events that had a drifter within `match_km` at some point (the "covered" events),
+   with two rules for what counts as detected, both reported for all three detectors:
+   - **headline**: an alarm of the same kind was **on, on a day of the event, while a drifter
+     was within `match_km` of the event's cell**;
+   - **strict lower bound**: the alarm **rang** on a day of the event while the drifter was within
+     `match_km` (an alarm rings on one day only, so this misses alarms that rang earlier or
+     while the drifter was still far away).
+   The share of *all* events with an alarm on while in range mixes in drifter coverage (RQ4), so
+   it is shown separately (figure 8b).
+   The false-alarm rate is all false alarms / all drifter-years, with a bootstrap interval
+   over drifters for that same number.
+6. **Baseline robustness** (section 9): the normal/thresholds are refit with different
+   baselines (no trend, gap years left out, a fixed baseline ending 2002 or 1996) and each
+   event list is compared with the main one (`results/02_baseline_robustness.csv`, figure 11).
+7. **Findings** (section 10): `results/02_summary.md`, and a `02_normal_and_extremes` entry
+   in `data_cache/manifest.json` recording the settings, years and headline results of the run.
+
+Settings worth knowing (all in the one settings cell):
+
+- `quick_test = True` runs everything on one study year and a small sub-box in about half a
+  minute, to check that the code runs after a change. Its numbers mean nothing, and its
+  outputs go to `figures/quick_test/` and `results/quick_test/`.
+- `refit_every_years` (default 1): refit the normal/thresholds only every N years. Still
+  causal, faster, but the thresholds and therefore the results change slightly.
+- `drifter_normal_min_readings` / `_months` / `_years` (200 / 10 / 3): a 1-degree square gets a
+  drifter-only normal only if the tune-year drifters cover it that well. The notebook asserts
+  every such normal is between -5 and 40°C.
+- `run_baseline_robustness` (default True): set to False to skip step 6.
+
+**Known limitation: missing OISST days.** The OISST copy the pipeline downloads (CoastWatch
+ERDDAP, `ncdcOisst21Agg_LonPM180`) is missing 1,180 days between 1981 and 2022, 1,177 of them
+in 1992–1998 (1993–1997 have fewer than half their days) and 3 in 2021–2022. The gap has
+**not** been filled. The normal and thresholds are fitted on the days that exist, every lookup
+goes by the actual date (never by row number), and the robustness section reports how much
+the event list changes when 1992–1998 are left out entirely. The counts per year are stored
+under `oisst_region.nc` → `missing_days_by_year` in the manifest.
+
+`tests/test_extremes.py` (run with `python -m pytest tests`) covers the pieces in
+`src/extremes.py` that the notebook relies on, including the cases that were once wrong: the
+same-day lookup when days are missing, the bootstrap estimate lying inside its own interval,
+and the difference between an event being covered and being detected.
+
+**Tables saved for the later files (notebook 02, section 9b).** The daily drifter table, the
+alarms and the days each alarm is on, the normal's coefficients and the primary thresholds for
+every study year, the satellite events and the drifter offsets are written to `data_cache/`
+(`02_*.parquet`, `02_*.nc`), with `02_outputs.json` listing them and the settings they were
+made with (primary percentile pair, primary run length, years). `results/02_detector_sweeps.csv`
+holds the curves behind figure 8, so that figure can be redrawn without a rerun.
+
+**Mixed-layer depth (notebook 01).** With `INCLUDE_FLUX = True`, notebook 01 also fetches the
+GOSML monthly mixed-layer-depth climatology (Johnson and Lyman 2022, NOAA PMEL,
+https://www.pmel.noaa.gov/gosml/; mean, 5th, 50th and 95th percentile depth on a 1-degree
+grid) into `data_cache/gosml_raw/` (about 100 MB, a few minutes the first time) and saves the
+box plus buffer as `data_cache/gosml_mld.nc`. That cell only needs the imports, settings,
+helper and cache-check cells above it, so it can be run without rerunning the rest of
+notebook 01. For the Kuroshio box the box-mean median depth runs from 16 m (July) to 93 m
+(January).
+
+**`notebooks/03_cause.ipynb`** (RQ2) works out the cause of each extreme that a drifter alarm
+flags: how much of the anomaly's rise, from the start of its build-up to "now", came from
+**movement** (the drifter moved to where the normal is different), from **heat flux** (the
+NCEP flux anomaly warming a mixed layer of GOSML depth) and from the **residual** (the rest).
+The three pieces add up to the rise exactly. Each alarm is run 300 times with other depths,
+flux factors and measurement errors; the biggest piece is named only if it leads by 15% of
+the rise and wins 60% of the runs, otherwise the label is "unclear". These thresholds were
+fixed in advance and are not tuned on any years. Only data up to "now" is used.
+
+- Needs: notebooks 01 (with `INCLUDE_FLUX = True`) and 02 to have run. Downloads nothing.
+- Outputs: `data_cache/03_cause_budget.parquet` and `results/03_cause_budget.csv` (one row per
+  alarm and "now" offset); `results/03_label_shares.csv` (labels by kind, drogue, season, shallow
+  water, now-offset, fronts and the large-meander box); `results/03_unclear_gaps_by_offset.csv`; `results/03_shallow_water_by_season.csv`
+  (the shallow-water share next to the GOSML median depth);
+  `results/03_sensitivity.csv` (depth fixed at the GOSML 5th, 50th and 95th percentile, the older
+  fixed range, and the margin and stability grid: shown, never used to choose);
+  `results/03_before_event.csv` and `results/03_wind_residual.csv` (what comes before an
+  extreme, against ordinary times at the same place and time of year); `results/03_summary.md`;
+  figures `03_fig1` to `03_fig5` and `03_fig8` to `03_fig10`.
+- Run time: about 6 minutes for the Kuroshio box (the budget takes about 1 minute, the four
+  depth sensitivity runs about 4).
+- Settings: all in the one settings cell; `quick_test = True` runs one year and a small
+  sub-box in a few seconds; `drogued_only = True` restricts the headline tables to drogued alarms.
+- The calculation is in `src/cause.py`; `tests/test_cause.py` covers it (the pieces add up,
+  no movement when the drifter stays put, the flux piece against a hand calculation, every
+  lookup returning n values for n points, causality, the label rule, cold mirroring warm, and
+  lookups across the dateline and for 0–360 longitudes).
+
+**`notebooks/03b_validate_cause.ipynb`** checks the method on a made-up ocean where the cause
+of every temperature change is known (`src/synthetic_ocean.py`). It uses no real data, needs
+no other notebook and takes about a minute. It writes `results/03b_summary.md`,
+`results/03b_planted_scenarios.csv`, `results/03b_null_test.csv` and figures
+`03_fig6_planted_data.png` and `03_fig7_null_test.png`. The made-up data is never used in the
+real analysis.
+
+**Fix at the next full rerun**
+
+- Figure 8 of notebook 02 (`02_fig8_detection_vs_false_alarms.png`): the legend covers part of
+  the z-score line in the saved picture. The cell is already fixed (legend below the panels,
+  the two rules as plain-text notes); the saved picture changes at the next run of notebook 02.
+  It could not be redrawn from saved files, because the curves were not saved before section 9b
+  existed.
+- Figure 10 of notebook 02 (`02_fig10_severity.png`): the saved picture still shows counts over
+  all satellite events and all drifter flags. The cell is already changed. It now uses only
+  covered events (a drifter within `match_km` on some day of the event), shows shares (each
+  colour sums to 100% in its panel) for categories 1-4, has warm and cold, and puts tune and
+  test years in separate panels. The drifter side shows the covered events it detected (headline
+  rule, chosen k). The picture changes at the next run of notebook 02.
+- New figure 10b (`02_fig10b_severity_agreement.png`) and table `results/02_severity_agreement.csv`
+  (made at the next run of notebook 02). For each covered event that was detected, the satellite
+  severity (x) is plotted against the drifter's (y) as a count table. The drifter's category is
+  the highest one shown on the days its alarm was on within range of the event; on tolerated dip
+  days the alarm's highest category so far is carried. The figure gives the share where the two
+  agree exactly and the share within one category. Satellite events are counted per grid cell,
+  so one drifter alarm can match many neighbouring event cells. A few drifters can therefore
+  carry a lot of weight in these shares.
 
 ## References
 
