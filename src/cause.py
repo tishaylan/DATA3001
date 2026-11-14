@@ -1,5 +1,5 @@
 """The cause of an extreme (file 03): split the rise of a drifter's temperature anomaly
-into three pieces -- movement, heat flux and a residual -- and give it a label.
+into three pieces (movement, heat flux and a residual) and give it a label.
 
     total rise   dA = A(now) - A(start)                    A = temperature - normal
     movement     M  = -sum_k [ N(x_k+1, t_k+1) - N(x_k, t_k+1) ]
@@ -11,8 +11,6 @@ n query points and returns exactly n values. Longitudes may be stored as -180..1
 0..360, and a grid may cross the dateline: every lookup first moves the query longitude
 onto the grid's own numbering with wrap_lon().
 """
-from __future__ import annotations
-
 import numpy as np
 import pandas as pd
 
@@ -30,42 +28,63 @@ COLOURS = {"movement": "#0072B2", "flux": "#D55E00", "residual": "#009E73", "unc
            "unclear (small rise)": "#CCCCCC", "unclear (gaps)": "#E8E8E8"}
 
 
+def stop(message):
+    """Stop with a clear message when a check fails."""
+    raise RuntimeError(message)
+
+
 # ---------------------------------------------------------------------------
 # Small date and longitude helpers
 # ---------------------------------------------------------------------------
 
-def _dates(t_days):
-    return pd.DatetimeIndex(ex.EPOCH + np.round(np.asarray(t_days, dtype=float)).astype("timedelta64[D]"))
+def dates_of(t_days):
+    """Days since 1970-01-01 as calendar dates (rounded to whole days)."""
+    whole_days = np.round(np.asarray(t_days, dtype=float)).astype("timedelta64[D]")
+    return pd.DatetimeIndex(ex.EPOCH + whole_days)
 
 
 def year_of(t_days):
-    return _dates(np.ravel(t_days)).year.values.reshape(np.shape(t_days))
+    """The calendar year of each day, in the same shape as t_days."""
+    dates = dates_of(np.ravel(t_days))
+    return dates.year.values.reshape(np.shape(t_days))
 
 
 def month_of(t_days):
-    return _dates(np.ravel(t_days)).month.values.reshape(np.shape(t_days))
+    """The calendar month (1 to 12) of each day, in the same shape as t_days."""
+    dates = dates_of(np.ravel(t_days))
+    return dates.month.values.reshape(np.shape(t_days))
 
 
 def doy_of(t_days):
-    return _dates(np.ravel(t_days)).dayofyear.values.reshape(np.shape(t_days))
+    """The day of the year (1 to 366) of each day, in the same shape as t_days."""
+    dates = dates_of(np.ravel(t_days))
+    return dates.dayofyear.values.reshape(np.shape(t_days))
 
 
 def wrap_lon(lon, lon0):
     """Move longitudes into the 360-degree range that starts at lon0: [lon0, lon0 + 360).
+
     With lon0 = a grid's first (western) longitude, a query written as -170 or as 190 lands
     on the same grid position, whatever numbering the grid itself uses."""
     return lon0 + np.mod(np.asarray(lon, dtype=float) - lon0, 360.0)
 
 
-def _same_length(*arrays):
-    """Turn the inputs into 1-D arrays and insist they all have the same length n."""
-    out = [np.atleast_1d(np.asarray(a, dtype=float)) for a in arrays]
+def same_length(*arrays):
+    """The inputs as 1-D arrays of floats; stops if they do not all have the same length n."""
+    out = []
+    for array in arrays:
+        out.append(np.atleast_1d(np.asarray(array, dtype=float)))
     n = len(out[0])
-    assert all(a.ndim == 1 and len(a) == n for a in out), f"lookup inputs must be 1-D and the same length, got {[a.shape for a in out]}"
+    for array in out:
+        if array.ndim != 1 or len(array) != n:
+            shapes = []
+            for other in out:
+                shapes.append(other.shape)
+            stop(f"lookup inputs must be 1-D and the same length, got {shapes}")
     return out
 
 
-class _LonLatGrid:
+class LonLatGrid:
     """A regular grid whose longitudes run west to east (they may wrap once past 180 or 360)."""
 
     def __init__(self, lat, lon):
@@ -73,8 +92,10 @@ class _LonLatGrid:
         lon = np.asarray(lon, dtype=float)
         self.lat_order = np.argsort(lat)
         self.lat = lat[self.lat_order]
-        self.lon = wrap_lon(lon, lon[0])      # increasing, starting at the first longitude
-        assert np.all(np.diff(self.lon) > 0), "grid longitudes must run west to east"
+        # longitudes increasing, starting at the first one
+        self.lon = wrap_lon(lon, lon[0])
+        if not np.all(np.diff(self.lon) > 0):
+            stop("grid longitudes must run west to east")
 
     def sort_lat(self, field):
         """Reorder a (..., nlat, nlon) field so latitude is ascending."""
@@ -82,16 +103,19 @@ class _LonLatGrid:
 
     def corners(self, lat, lon):
         """For n points: the 4 surrounding grid cells and the bilinear weights.
+
         Points outside the grid take the value at the nearest edge."""
         lon = wrap_lon(lon, self.lon[0])
-        i0, i1, wy = ex._edge_weights(self.lat, lat)
-        j0, j1, wx = ex._edge_weights(self.lon, lon)
-        return i0, i1, wy, j0, j1, wx
+        lower_row, upper_row, lat_weight = ex._edge_weights(self.lat, lat)
+        left_column, right_column, lon_weight = ex._edge_weights(self.lon, lon)
+        return lower_row, upper_row, lat_weight, left_column, right_column, lon_weight
 
     def nearest(self, lat, lon):
-        """For n points: the index of the nearest grid cell."""
-        i0, i1, wy, j0, j1, wx = self.corners(lat, lon)
-        return np.where(wy > 0.5, i1, i0), np.where(wx > 0.5, j1, j0)
+        """For n points: the row and column of the nearest grid cell."""
+        lower_row, upper_row, lat_weight, left_column, right_column, lon_weight = self.corners(lat, lon)
+        rows = np.where(lat_weight > 0.5, upper_row, lower_row)
+        columns = np.where(lon_weight > 0.5, right_column, left_column)
+        return rows, columns
 
 
 # ---------------------------------------------------------------------------
@@ -99,61 +123,69 @@ class _LonLatGrid:
 # ---------------------------------------------------------------------------
 
 class YearlyNormal:
-    """The normal N(lat, lon, day). Each study year has its own fit (file 02 refits every
-    year on the years before it); a day is looked up in the fit of its own calendar year.
-    A day in a year with no fit gives NaN."""
+    """The normal N(lat, lon, day), looked up in the fit of the day's own calendar year.
+
+    File 02 refits the normal every study year on the years before it. A day in a year with
+    no fit gives NaN."""
 
     def __init__(self, years, lat, lon, coef_by_year, n_harm, trend, t_ref):
         """coef_by_year: array (n_years, n_coef, nlat, nlon), one fit per entry of `years`."""
-        self.years = [int(y) for y in years]
         self.lon0 = float(np.asarray(lon)[0])
-        self.fits = {y: ex.GriddedNormal(lat, lon, coef_by_year[n], n_harm, trend, t_ref) for n, y in enumerate(self.years)}
+        self.fits = {}
+        for n, year in enumerate(years):
+            self.fits[int(year)] = ex.GriddedNormal(lat, lon, coef_by_year[n], n_harm, trend, t_ref)
 
     def __call__(self, lat, lon, t_days):
-        lat, lon, t_days = _same_length(lat, lon, t_days)
+        lat, lon, t_days = same_length(lat, lon, t_days)
         lon = wrap_lon(lon, self.lon0)
         out = np.full(len(lat), np.nan)
         year = year_of(t_days)
+        # each year's points are looked up in that year's fit
         for y in np.unique(year):
             if int(y) in self.fits:
-                m = year == y
-                out[m] = self.fits[int(y)](lat[m], lon[m], t_days[m])
+                in_year = year == y
+                out[in_year] = self.fits[int(y)](lat[in_year], lon[in_year], t_days[in_year])
         return out
 
 
 class DailyField:
-    """A daily gridded field (time, nlat, nlon), e.g. the NCEP heat flux: bilinear in space,
-    the exact calendar day in time (a day that is not in the file gives NaN)."""
+    """A daily gridded field (time, nlat, nlon), e.g. the NCEP heat flux.
+
+    Bilinear in space, the exact calendar day in time (a day that is not in the file gives NaN)."""
 
     def __init__(self, t_days_axis, lat, lon, cube):
         self.lon0 = float(np.asarray(lon)[0])
         self.lookup = ex.GriddedDaily(t_days_axis, lat, lon, cube)
 
     def __call__(self, lat, lon, t_days):
-        lat, lon, t_days = _same_length(lat, lon, t_days)
+        lat, lon, t_days = same_length(lat, lon, t_days)
         return self.lookup(lat, wrap_lon(lon, self.lon0), t_days)
 
 
 class YearDoyField:
-    """A day-of-year climatology that is different for each year (year, 366, nlat, nlon),
-    e.g. the flux climatology built only from the years before each year. Bilinear in space;
-    the day's own calendar year and day of year pick the slice. Unknown year -> NaN."""
+    """A day-of-year climatology that is different for each year (year, 366, nlat, nlon).
+
+    E.g. the flux climatology built only from the years before each year. Bilinear in space;
+    the day's own calendar year and day of year pick the slice. An unknown year gives NaN."""
 
     def __init__(self, years, lat, lon, cube):
-        assert cube.shape[:2] == (len(years), 366), f"expected (n_years, 366, nlat, nlon), got {cube.shape}"
+        if cube.shape[:2] != (len(years), 366):
+            stop(f"expected a (n_years, 366, nlat, nlon) cube, got {cube.shape}")
         self.years = np.asarray(years, dtype=int)
-        self.grid = _LonLatGrid(lat, lon)
+        self.grid = LonLatGrid(lat, lon)
         self.cube = self.grid.sort_lat(cube)
 
     def __call__(self, lat, lon, t_days):
-        lat, lon, t_days = _same_length(lat, lon, t_days)
-        year, d = year_of(t_days), doy_of(t_days) - 1
+        lat, lon, t_days = same_length(lat, lon, t_days)
+        year = year_of(t_days)
+        day = doy_of(t_days) - 1
+        # the position of each day's year in the cube (a year that is not there is marked unknown)
         y = np.clip(np.searchsorted(self.years, year), 0, len(self.years) - 1)
         known = self.years[y] == year
         i0, i1, wy, j0, j1, wx = self.grid.corners(lat, lon)
         # index year, day, lat and lon together, point by point (n values, never n x n)
-        value = ((1 - wy) * (1 - wx) * self.cube[y, d, i0, j0] + (1 - wy) * wx * self.cube[y, d, i0, j1] +
-                 wy * (1 - wx) * self.cube[y, d, i1, j0] + wy * wx * self.cube[y, d, i1, j1])
+        value = ((1 - wy) * (1 - wx) * self.cube[y, day, i0, j0] + (1 - wy) * wx * self.cube[y, day, i0, j1] +
+                 wy * (1 - wx) * self.cube[y, day, i1, j0] + wy * wx * self.cube[y, day, i1, j1])
         return np.where(known, value, np.nan)
 
 
@@ -163,39 +195,56 @@ class MixedLayerDepth:
 
     def __init__(self, lat, lon, depth_5, depth_50, depth_95):
         """Each depth array is (12, nlat, nlon), month 1 (January) first."""
-        self.grid = _LonLatGrid(lat, lon)
-        self.cubes = [self.grid.sort_lat(np.asarray(d, dtype=float)) for d in (depth_5, depth_50, depth_95)]
-        assert all(c.shape[0] == 12 for c in self.cubes), "depth arrays must have 12 months first"
+        self.grid = LonLatGrid(lat, lon)
+        self.cubes = []
+        for depth in (depth_5, depth_50, depth_95):
+            cube = self.grid.sort_lat(np.asarray(depth, dtype=float))
+            if cube.shape[0] != 12:
+                stop("the depth arrays must have the 12 months first")
+            self.cubes.append(cube)
 
     def __call__(self, lat, lon, month):
-        lat, lon, month = _same_length(lat, lon, month)
-        i, j = self.grid.nearest(lat, lon)
-        m = month.astype(int) - 1
-        return tuple(c[m, i, j] for c in self.cubes)
+        lat, lon, month = same_length(lat, lon, month)
+        rows, columns = self.grid.nearest(lat, lon)
+        month_index = month.astype(int) - 1
+        depth_5 = self.cubes[0][month_index, rows, columns]
+        depth_50 = self.cubes[1][month_index, rows, columns]
+        depth_95 = self.cubes[2][month_index, rows, columns]
+        return depth_5, depth_50, depth_95
 
 
 class ConstantDepth:
-    """The same depth range everywhere and in every month (used for the fixed-range
-    sensitivity run and for the planted-data test)."""
+    """The same depth range everywhere and in every month (the fixed-range sensitivity run and
+    the planted-data test)."""
 
     def __init__(self, depth_5, depth_50, depth_95):
-        self.values = (float(depth_5), float(depth_50), float(depth_95))
+        self.depth_5 = float(depth_5)
+        self.depth_50 = float(depth_50)
+        self.depth_95 = float(depth_95)
 
     def __call__(self, lat, lon, month):
-        lat, lon, month = _same_length(lat, lon, month)
-        return tuple(np.full(len(lat), v) for v in self.values)
+        lat, lon, month = same_length(lat, lon, month)
+        n = len(lat)
+        return np.full(n, self.depth_5), np.full(n, self.depth_50), np.full(n, self.depth_95)
 
 
 def fill_small_holes(field, passes):
     """Fill empty (NaN) cells of a (..., nlat, nlon) field with the mean of the filled cells
     among their 8 neighbours, `passes` times. Returns (filled field, number of cells filled)."""
     field = np.array(field, dtype=float)
+    nlat, nlon = field.shape[-2:]
     n_filled = 0
     for _ in range(passes):
-        padded = np.pad(field, [(0, 0)] * (field.ndim - 2) + [(1, 1), (1, 1)], constant_values=np.nan)
-        nlat, nlon = field.shape[-2:]
-        neighbours = np.stack([padded[..., 1 + di:1 + di + nlat, 1 + dj:1 + dj + nlon]
-                               for di in (-1, 0, 1) for dj in (-1, 0, 1) if (di, dj) != (0, 0)])
+        # pad the two grid axes with one row/column of NaN, so every cell has 8 neighbours
+        padding = [(0, 0)] * (field.ndim - 2) + [(1, 1), (1, 1)]
+        padded = np.pad(field, padding, constant_values=np.nan)
+        neighbour_list = []
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                if (di, dj) != (0, 0):
+                    neighbour_list.append(padded[..., 1 + di:1 + di + nlat, 1 + dj:1 + dj + nlon])
+        neighbours = np.stack(neighbour_list)
+        # the mean of the neighbours that have a value
         count = np.isfinite(neighbours).sum(axis=0)
         mean = np.nansum(neighbours, axis=0) / np.maximum(count, 1)
         fill = np.isnan(field) & (count > 0)
@@ -205,21 +254,28 @@ def fill_small_holes(field, passes):
 
 
 def depth_from_z(depth_5, depth_50, depth_95, z):
-    """A depth for a standard-normal draw z, so that z = 0 gives the median, z = -1.645 the
-    5th percentile and z = +1.645 the 95th. The two halves are stretched separately (on a log
-    scale), because mixed-layer depths have a long deep tail."""
+    """A depth for a standard-normal draw z: z = 0 gives the median, z = -1.645 the 5th
+    percentile and z = +1.645 the 95th.
+
+    The two halves are stretched separately (on a log scale), because mixed-layer depths have a
+    long deep tail."""
     below = np.log(depth_50) - np.log(depth_5)
     above = np.log(depth_95) - np.log(depth_50)
-    return np.exp(np.log(depth_50) + z * np.where(z < 0, below, above) / 1.645)
+    # below the median, stretch by the 5th-to-median distance; above it, by the median-to-95th one
+    stretch = np.where(z < 0, below, above)
+    return np.exp(np.log(depth_50) + z * stretch / 1.645)
 
 
 # ---------------------------------------------------------------------------
 # Day-of-year climatology from the years before each year (causal)
 # ---------------------------------------------------------------------------
 
-def _circular_window_sum(cube, half_window):
+def circular_window_sum(cube, half_window):
     """Sum along axis 1 (day of year, circular) over each day's +/- half_window neighbours."""
-    return sum(np.roll(cube, shift, axis=1) for shift in range(-half_window, half_window + 1))
+    total = 0
+    for shift in range(-half_window, half_window + 1):
+        total = total + np.roll(cube, shift, axis=1)
+    return total
 
 
 def expanding_doy_climatology(values, dates, first_year, target_years, half_window, smooth):
@@ -232,26 +288,32 @@ def expanding_doy_climatology(values, dates, first_year, target_years, half_wind
     Returns (len(target_years), 366, nlat, nlon); a target year with no earlier year is NaN.
     """
     dates = pd.DatetimeIndex(dates)
-    years, doy = dates.year.values, dates.dayofyear.values
+    years = dates.year.values
+    doy = dates.dayofyear.values
     all_years = np.arange(first_year, max(target_years))
     shape = (len(all_years), 366) + values.shape[1:]
-    sums, counts = np.zeros(shape), np.zeros(shape)
-    ok = np.isfinite(values)
-    for n, y in enumerate(all_years):
-        rows = np.where(years == y)[0]
-        sums[n, doy[rows] - 1] = np.where(ok[rows], values[rows], 0.0)
-        counts[n, doy[rows] - 1] = ok[rows]
+    sums = np.zeros(shape)
+    counts = np.zeros(shape)
+    has_value = np.isfinite(values)
+    # the sum and the number of values of each year and day of year
+    for n, year in enumerate(all_years):
+        rows = np.where(years == year)[0]
+        sums[n, doy[rows] - 1] = np.where(has_value[rows], values[rows], 0.0)
+        counts[n, doy[rows] - 1] = has_value[rows]
     # running totals over the years: entry n holds the years first_year .. all_years[n]
-    sums, counts = np.cumsum(sums, axis=0), np.cumsum(counts, axis=0)
+    sums = np.cumsum(sums, axis=0)
+    counts = np.cumsum(counts, axis=0)
 
     out = np.full((len(target_years), 366) + values.shape[1:], np.nan)
-    for n, Y in enumerate(target_years):
-        last = Y - 1 - first_year           # position of year Y-1 in all_years
+    for n, target_year in enumerate(target_years):
+        last = target_year - 1 - first_year           # position of year Y-1 in all_years
         if last < 0:
             continue
-        s, c = _circular_window_sum(sums[last][None], half_window)[0], _circular_window_sum(counts[last][None], half_window)[0]
-        mean = np.where(c > 0, s / np.maximum(c, 1), np.nan)
-        out[n] = _circular_window_sum(mean[None], smooth // 2)[0] / (2 * (smooth // 2) + 1)
+        window_sum = circular_window_sum(sums[last][None], half_window)[0]
+        window_count = circular_window_sum(counts[last][None], half_window)[0]
+        mean = np.where(window_count > 0, window_sum / np.maximum(window_count, 1), np.nan)
+        # circular moving average of `smooth` days
+        out[n] = circular_window_sum(mean[None], smooth // 2)[0] / (2 * (smooth // 2) + 1)
     return out
 
 
@@ -264,10 +326,10 @@ def usable_days(observed, max_gap):
     reading on both sides (such a gap is filled by linear interpolation)."""
     observed = np.asarray(observed, dtype=bool)
     usable = observed.copy()
-    idx = np.where(observed)[0]
-    for a, b in zip(idx[:-1], idx[1:]):
-        if 1 < b - a <= max_gap + 1:
-            usable[a + 1:b] = True
+    reading_days = np.where(observed)[0]
+    for before, after in zip(reading_days[:-1], reading_days[1:]):
+        if 1 < after - before <= max_gap + 1:
+            usable[before + 1:after] = True
     return usable
 
 
@@ -284,18 +346,36 @@ def find_window_start(anom_toward, observed, onset_i, now_i, max_lookback_days, 
     "now" (gaps of at most max_gap_days are allowed and filled later).
     Returns (start_i, None), or (None, reason) when the window cannot be used.
     """
+    # nothing after "now" is kept
     anom_toward = np.asarray(anom_toward, dtype=float)[:now_i + 1]
     observed = np.asarray(observed, dtype=bool)[:now_i + 1]
     if now_i < 0 or now_i >= len(observed) or not observed[now_i]:
         return None, "no reading on the 'now' day"
-    usable = usable_days(observed, max_gap_days)
-    not_usable = np.where(~usable)[0]
-    stretch_start = not_usable[-1] + 1 if len(not_usable) else 0     # first day of the unbroken stretch ending at now
+
+    # the first day of the unbroken stretch of usable days that ends at "now"
+    not_usable = np.where(~usable_days(observed, max_gap_days))[0]
+    if len(not_usable) > 0:
+        stretch_start = not_usable[-1] + 1
+    else:
+        stretch_start = 0
+
+    # the days with a reading that may start the window
     first = max(stretch_start, onset_i - max_lookback_days)
-    candidates = [i for i in range(first, onset_i) if observed[i] and np.isfinite(anom_toward[i])]
-    if onset_i < stretch_start or not candidates:
-        return None, "a gap longer than allowed between the build-up and 'now'" if onset_i <= stretch_start else "no reading before the onset"
-    start_i = min(candidates, key=lambda i: anom_toward[i])
+    candidates = []
+    for i in range(first, onset_i):
+        if observed[i] and np.isfinite(anom_toward[i]):
+            candidates.append(i)
+    if onset_i < stretch_start or len(candidates) == 0:
+        if onset_i <= stretch_start:
+            return None, "a gap longer than allowed between the build-up and 'now'"
+        return None, "no reading before the onset"
+
+    # the candidate with the lowest anomaly (the earliest one if several tie)
+    start_i = candidates[0]
+    for i in candidates:
+        if anom_toward[i] < anom_toward[start_i]:
+            start_i = i
+
     missing_share = 1.0 - observed[start_i:now_i + 1].mean()
     if missing_share > max_missing_share:
         return None, f"{missing_share:.0%} of the window's days have no reading"
@@ -303,14 +383,18 @@ def find_window_start(anom_toward, observed, onset_i, now_i, max_lookback_days, 
 
 
 def fill_window(day_index, observed, lat, lon, temp):
-    """Linear interpolation over the days without a reading inside one window (the window
-    starts and ends on days with a reading). Longitude is unwrapped first so a track that
-    crosses the dateline is interpolated the short way round."""
+    """Linear interpolation over the days without a reading inside one window.
+
+    The window starts and ends on days with a reading. Longitude is unwrapped first so a track
+    that crosses the dateline is interpolated the short way round."""
     observed = np.asarray(observed, dtype=bool)
-    x, xo = np.asarray(day_index, dtype=float), np.asarray(day_index, dtype=float)[observed]
-    lon_o = np.degrees(np.unwrap(np.radians(np.asarray(lon, dtype=float)[observed])))
-    return (np.interp(x, xo, np.asarray(lat, dtype=float)[observed]), np.interp(x, xo, lon_o),
-            np.interp(x, xo, np.asarray(temp, dtype=float)[observed]))
+    every_day = np.asarray(day_index, dtype=float)
+    reading_days = every_day[observed]
+    lon_unwrapped = np.degrees(np.unwrap(np.radians(np.asarray(lon, dtype=float)[observed])))
+    lat_filled = np.interp(every_day, reading_days, np.asarray(lat, dtype=float)[observed])
+    lon_filled = np.interp(every_day, reading_days, lon_unwrapped)
+    temp_filled = np.interp(every_day, reading_days, np.asarray(temp, dtype=float)[observed])
+    return lat_filled, lon_filled, temp_filled
 
 
 # ---------------------------------------------------------------------------
@@ -318,11 +402,14 @@ def fill_window(day_index, observed, lat, lon, temp):
 # ---------------------------------------------------------------------------
 
 def movement_steps(normal_fn, lat, lon, t_days):
-    """The movement piece for each day-to-day step of one track (n days -> n-1 values):
-    minus the change of the normal between yesterday's and today's position, both taken on
+    """The movement piece for each day-to-day step of one track (n days -> n-1 values).
+
+    Minus the change of the normal between yesterday's and today's position, both taken on
     today's date. Moving to a place with a cooler normal gives a positive value."""
-    lat, lon, t_days = _same_length(lat, lon, t_days)
-    return -(normal_fn(lat[1:], lon[1:], t_days[1:]) - normal_fn(lat[:-1], lon[:-1], t_days[1:]))
+    lat, lon, t_days = same_length(lat, lon, t_days)
+    normal_today_here = normal_fn(lat[1:], lon[1:], t_days[1:])
+    normal_today_at_yesterdays_place = normal_fn(lat[:-1], lon[:-1], t_days[1:])
+    return -(normal_today_here - normal_today_at_yesterdays_place)
 
 
 def flux_steps(flux_anomaly, depth_m):
@@ -333,38 +420,56 @@ def flux_steps(flux_anomaly, depth_m):
 
 def daily_pieces(lat, lon, t_days, temp, normal_fn, flux_anomaly_fn, depth_fn):
     """The budget for each day-to-day step of one track (n days -> n-1 rows), best guess only.
+
     Step k goes from day k to day k+1 and uses the flux and depth of day k."""
-    lat, lon, t_days, temp = _same_length(lat, lon, t_days, temp)
+    lat, lon, t_days, temp = same_length(lat, lon, t_days, temp)
     anomaly = temp - normal_fn(lat, lon, t_days)
     move = movement_steps(normal_fn, lat, lon, t_days)
-    q = flux_anomaly_fn(lat[:-1], lon[:-1], t_days[:-1])
+    flux_anomaly = flux_anomaly_fn(lat[:-1], lon[:-1], t_days[:-1])
     depth_50 = depth_fn(lat[:-1], lon[:-1], month_of(t_days[:-1]))[1]
-    flux = flux_steps(q, depth_50)
+    flux = flux_steps(flux_anomaly, depth_50)
     rise = np.diff(anomaly)
     return pd.DataFrame({"rise": rise, "movement": move, "flux": flux, "residual": rise - move - flux,
-                         "flux_anomaly": q, "depth_m": depth_50})
+                         "flux_anomaly": flux_anomaly, "depth_m": depth_50})
 
 
 def daily_steps_table(daily, normal_fn, flux_anomaly_fn, depth_fn):
-    """The best-guess budget for every day-to-day step in a daily drifter table: one row for
-    each pair of consecutive calendar days on which the same drifter has a reading.
-    The row is dated by the first of the two days. Used for the quiet-day check and for the
-    daily movement piece in the before-event comparison."""
-    d = daily.sort_values(["id", "day"]).reset_index(drop=True)
-    nxt = d.groupby("id")[["day", "lat", "lon", "sst1_corrected"]].shift(-1)
-    ok = (d["sst1_corrected"].notna() & nxt["sst1_corrected"].notna() & ((nxt["day"] - d["day"]).dt.days == 1)).values
-    lat0, lon0, temp0 = (d.loc[ok, c].values for c in ["lat", "lon", "sst1_corrected"])
-    lat1, lon1, temp1 = (nxt.loc[ok, c].values for c in ["lat", "lon", "sst1_corrected"])
-    t0, t1 = ex.to_days(d.loc[ok, "day"].values), ex.to_days(nxt.loc[ok, "day"].values)
-    normal_start, normal_end = normal_fn(lat0, lon0, t0), normal_fn(lat1, lon1, t1)
+    """The best-guess budget for every day-to-day step in a daily drifter table.
+
+    One row for each pair of consecutive calendar days on which the same drifter has a reading,
+    dated by the first of the two days. Used for the quiet-day check and for the daily movement
+    piece in the before-event comparison."""
+    table = daily.sort_values(["id", "day"]).reset_index(drop=True)
+    next_day = table.groupby("id")[["day", "lat", "lon", "sst1_corrected"]].shift(-1)
+    # a step needs a reading today and tomorrow, one calendar day apart
+    has_today = table["sst1_corrected"].notna()
+    has_tomorrow = next_day["sst1_corrected"].notna()
+    one_day_apart = (next_day["day"] - table["day"]).dt.days == 1
+    ok = (has_today & has_tomorrow & one_day_apart).values
+
+    lat0 = table.loc[ok, "lat"].values
+    lon0 = table.loc[ok, "lon"].values
+    temp0 = table.loc[ok, "sst1_corrected"].values
+    lat1 = next_day.loc[ok, "lat"].values
+    lon1 = next_day.loc[ok, "lon"].values
+    temp1 = next_day.loc[ok, "sst1_corrected"].values
+    t0 = ex.to_days(table.loc[ok, "day"].values)
+    t1 = ex.to_days(next_day.loc[ok, "day"].values)
+
+    normal_start = normal_fn(lat0, lon0, t0)
+    normal_end = normal_fn(lat1, lon1, t1)
     rise = (temp1 - normal_end) - (temp0 - normal_start)
     move = -(normal_end - normal_fn(lat0, lon0, t1))
-    q = flux_anomaly_fn(lat0, lon0, t0)
-    flux = flux_steps(q, depth_fn(lat0, lon0, month_of(t0))[1])
-    out = d.loc[ok, ["id", "day", "lat", "lon"]].reset_index(drop=True)
+    flux_anomaly = flux_anomaly_fn(lat0, lon0, t0)
+    flux = flux_steps(flux_anomaly, depth_fn(lat0, lon0, month_of(t0))[1])
+
+    out = table.loc[ok, ["id", "day", "lat", "lon"]].reset_index(drop=True)
     out["km_moved"] = ex.haversine_km(lat0, lon0, lat1, lon1)
-    out["rise"], out["movement"], out["flux"], out["residual"], out["flux_anomaly"] = rise, move, flux, rise - move - flux, q
-    assert len(out) == int(ok.sum())
+    out["rise"] = rise
+    out["movement"] = move
+    out["flux"] = flux
+    out["residual"] = rise - move - flux
+    out["flux_anomaly"] = flux_anomaly
     return out
 
 
@@ -379,26 +484,32 @@ def budget_window(lat, lon, t_days, temp, normal_fn, flux_anomaly_fn, depth_fn, 
       - an error on the two end temperatures (sst_sigma_c) and
       - an error on every daily position (position_sigma_km).
     """
-    lat, lon, t_days, temp = _same_length(lat, lon, t_days, temp)
+    lat, lon, t_days, temp = same_length(lat, lon, t_days, temp)
     n_days = len(lat)
     steps = daily_pieces(lat, lon, t_days, temp, normal_fn, flux_anomaly_fn, depth_fn)
     # added up WITHOUT skipping missing values: one step with no value (e.g. a normal on land) makes
     # the whole piece NaN, so the window is labelled "unclear (gaps)" instead of using part of it
-    best = {name: float(steps[name].sum(skipna=False)) for name in ["rise"] + PIECES}
+    best = {}
+    for name in ["rise"] + PIECES:
+        best[name] = float(steps[name].sum(skipna=False))
     best["depth_m"] = float(steps["depth_m"].mean())
 
-    # --- Monte Carlo ---
+    # The Monte Carlo runs are worked out for all runs at once (arrays with one row per run),
+    # because a loop over 300 runs per window would be far too slow.
+
     # depth: one standard-normal draw per run, turned into a depth on each day of the window
-    d5, d50, d95 = depth_fn(lat[:-1], lon[:-1], month_of(t_days[:-1]))
+    depth_5, depth_50, depth_95 = depth_fn(lat[:-1], lon[:-1], month_of(t_days[:-1]))
     z = rng.standard_normal(n_mc)[:, None]
-    depth = depth_from_z(d5[None, :], d50[None, :], d95[None, :], z)                    # (n_mc, n_days - 1)
-    factor = np.clip(1.0 + flux_rel_sigma * rng.standard_normal(n_mc), 0.0, None)        # never flips the sign
+    depth = depth_from_z(depth_5[None, :], depth_50[None, :], depth_95[None, :], z)       # (n_mc, n_days - 1)
+    # a factor on the flux, never below 0 so it never flips the sign
+    factor = np.clip(1.0 + flux_rel_sigma * rng.standard_normal(n_mc), 0.0, None)
     flux_mc = factor * flux_steps(steps["flux_anomaly"].values[None, :], depth).sum(axis=1)
 
     # positions: shift every daily position by a random error, then redo the normal lookups.
     # (The flux and depth grids are 1 to 2 degrees wide, so a 1 km shift does not change them.)
+    km_per_deg_lon = KM_PER_DEG * np.cos(np.radians(lat))[None, :]
     lat_mc = lat[None, :] + rng.standard_normal((n_mc, n_days)) * position_sigma_km / KM_PER_DEG
-    lon_mc = lon[None, :] + rng.standard_normal((n_mc, n_days)) * position_sigma_km / (KM_PER_DEG * np.cos(np.radians(lat))[None, :])
+    lon_mc = lon[None, :] + rng.standard_normal((n_mc, n_days)) * position_sigma_km / km_per_deg_lon
     t_mc = np.broadcast_to(t_days[None, :], (n_mc, n_days))
     normal_here = normal_fn(lat_mc.ravel(), lon_mc.ravel(), t_mc.ravel()).reshape(n_mc, n_days)
     normal_from_before = normal_fn(lat_mc[:, :-1].ravel(), lon_mc[:, :-1].ravel(), t_mc[:, 1:].ravel()).reshape(n_mc, n_days - 1)
@@ -410,7 +521,6 @@ def budget_window(lat, lon, t_days, temp, normal_fn, flux_anomaly_fn, depth_fn, 
     rise_mc = (temp_now - normal_here[:, -1]) - (temp_start - normal_here[:, 0])
 
     best["mc"] = np.column_stack([rise_mc, move_mc, flux_mc, rise_mc - move_mc - flux_mc])
-    best["steps"] = steps
     return best
 
 
@@ -433,7 +543,11 @@ def choose_label(rise, pieces, mc_pieces, direction, margin_frac, stability_min,
     toward = direction * np.asarray(pieces, dtype=float)
     order = np.argsort(toward)[::-1]
     winner_i = int(order[0])
-    margin = float((toward[order[0]] - toward[order[1]]) / abs(rise)) if rise != 0 else np.nan
+    if rise != 0:
+        margin = float((toward[order[0]] - toward[order[1]]) / abs(rise))
+    else:
+        margin = np.nan
+    # the share of the Monte Carlo runs in which the same piece wins
     mc_winner = np.argmax(direction * np.asarray(mc_pieces, dtype=float), axis=1)
     win_share = float(np.mean(mc_winner == winner_i))
     if not np.isfinite(rise) or not np.all(np.isfinite(toward)):
@@ -450,9 +564,11 @@ def choose_label(rise, pieces, mc_pieces, direction, margin_frac, stability_min,
 def relabel(table, margin_frac, stability_min, min_rise_c):
     """Apply the label rule again with other thresholds, from the columns already saved
     (direction-aware rise, margin, win_share, winner). Used for the sensitivity grid only."""
-    label = np.where((table["margin"] >= margin_frac) & (table["win_share"] >= stability_min), table["winner"], "unclear")
+    named = (table["margin"] >= margin_frac) & (table["win_share"] >= stability_min)
+    label = np.where(named, table["winner"], "unclear")
     label = np.where(table["rise_toward"] < min_rise_c, "unclear (small rise)", label)
-    return pd.Series(np.where(table["label"] == "unclear (gaps)", "unclear (gaps)", label), index=table.index)
+    label = np.where(table["label"] == "unclear (gaps)", "unclear (gaps)", label)
+    return pd.Series(label, index=table.index)
 
 
 # ---------------------------------------------------------------------------
@@ -471,45 +587,79 @@ def run_budget(daily, alarms, normal_fn, flux_anomaly_fn, depth_fn, settings, se
     """
     s = settings
     rng = np.random.default_rng(seed)
-    by_drifter = {did: g.sort_values("day").reset_index(drop=True) for did, g in daily.groupby("id")}
+    days_of_drifter = {}
+    for drifter_id, drifter_days in daily.groupby("id"):
+        days_of_drifter[drifter_id] = drifter_days.sort_values("day").reset_index(drop=True)
+
     rows = []
     for alarm in alarms.itertuples(index=False):
-        g = by_drifter.get(alarm.id)
-        direction = 1.0 if alarm.kind == "warm" else -1.0
+        drifter_days = days_of_drifter.get(alarm.id)
+        if alarm.kind == "warm":
+            direction = 1.0
+        else:
+            direction = -1.0
         for offset in s["now_offsets_days"]:
-            row = {**alarm._asdict(), "now_offset_days": offset, "now_day": alarm.flag_day + pd.Timedelta(days=offset)}
-            if g is None:
-                rows.append({**row, "label": "unclear (gaps)", "reason": "drifter not in the daily table"})
+            row = alarm._asdict()
+            row["now_offset_days"] = offset
+            row["now_day"] = alarm.flag_day + pd.Timedelta(days=offset)
+            if drifter_days is None:
+                row["label"] = "unclear (gaps)"
+                row["reason"] = "drifter not in the daily table"
+                rows.append(row)
                 continue
-            first_day = g["day"].iloc[0]
-            onset_i, now_i = (alarm.onset_day - first_day).days, (row["now_day"] - first_day).days
+
+            first_day = drifter_days["day"].iloc[0]
+            onset_i = (alarm.onset_day - first_day).days
+            now_i = (row["now_day"] - first_day).days
             # cut at "now": nothing later than this day is available to anything below
-            past = g.iloc[:now_i + 1] if 0 <= now_i < len(g) else g.iloc[:0]
+            if 0 <= now_i < len(drifter_days):
+                past = drifter_days.iloc[:now_i + 1]
+            else:
+                past = drifter_days.iloc[:0]
             observed = past["sst1_corrected"].notna().values & past["anomaly"].notna().values
             start_i, reason = find_window_start(direction * past["anomaly"].values, observed, onset_i, now_i,
                                                 s["max_lookback_days"], s["max_gap_days"], s["max_missing_share"])
             if start_i is None:
-                rows.append({**row, "label": "unclear (gaps)", "reason": reason})
+                row["label"] = "unclear (gaps)"
+                row["reason"] = reason
+                rows.append(row)
                 continue
-            w = past.iloc[start_i:]
-            obs_w = observed[start_i:]
-            lat, lon, temp = fill_window(np.arange(len(w)), obs_w, w["lat"].values, w["lon"].values, w["sst1_corrected"].values)
-            t_days = ex.to_days(w["day"].values)
-            b = budget_window(lat, lon, t_days, temp, normal_fn, flux_anomaly_fn, depth_fn, s["n_mc"], rng,
-                              s["flux_rel_sigma"], s["sst_sigma_c"], s["position_sigma_km"])
-            mc = b["mc"]
-            row.update({"window_start": w["day"].iloc[0], "window_days": len(w) - 1,
-                        "missing_share": float(1 - obs_w.mean()), "drogued_share": float(w["drogue"].astype(float)[obs_w].mean()),
-                        "lat_now": float(lat[-1]), "lon_now": float(lon[-1]), "depth_m": b["depth_m"],
-                        "rise": b["rise"], "rise_toward": direction * b["rise"]})
+
+            window = past.iloc[start_i:]
+            observed_in_window = observed[start_i:]
+            lat, lon, temp = fill_window(np.arange(len(window)), observed_in_window, window["lat"].values,
+                                         window["lon"].values, window["sst1_corrected"].values)
+            t_days = ex.to_days(window["day"].values)
+            budget = budget_window(lat, lon, t_days, temp, normal_fn, flux_anomaly_fn, depth_fn, s["n_mc"], rng,
+                                   s["flux_rel_sigma"], s["sst_sigma_c"], s["position_sigma_km"])
+            mc = budget["mc"]
+            row["window_start"] = window["day"].iloc[0]
+            row["window_days"] = len(window) - 1
+            row["missing_share"] = float(1 - observed_in_window.mean())
+            row["drogued_share"] = float(window["drogue"].astype(float)[observed_in_window].mean())
+            row["lat_now"] = float(lat[-1])
+            row["lon_now"] = float(lon[-1])
+            row["depth_m"] = budget["depth_m"]
+            row["rise"] = budget["rise"]
+            row["rise_toward"] = direction * budget["rise"]
+            # each piece's best guess and the 5th-95th range of the Monte Carlo runs
             for n, name in enumerate(["rise"] + PIECES):
                 if name != "rise":
-                    row[name] = b[name]
-                row[name + "_p05"], row[name + "_p95"] = (np.nanpercentile(mc[:, n], [5, 95]) if np.isfinite(mc[:, n]).any()
-                                                          else (np.nan, np.nan))
-            row.update(choose_label(b["rise"], [b[p] for p in PIECES], mc[:, 1:], direction,
+                    row[name] = budget[name]
+                if np.isfinite(mc[:, n]).any():
+                    row[name + "_p05"], row[name + "_p95"] = np.nanpercentile(mc[:, n], [5, 95])
+                else:
+                    row[name + "_p05"], row[name + "_p95"] = np.nan, np.nan
+
+            best_pieces = []
+            for name in PIECES:
+                best_pieces.append(budget[name])
+            row.update(choose_label(budget["rise"], best_pieces, mc[:, 1:], direction,
                                     s["margin_frac"], s["stability_min"], s["min_rise_c"]))
-            row["reason"] = "a lookup returned no value (land or outside the data)" if row["label"] == "unclear (gaps)" else ""
+            if row["label"] == "unclear (gaps)":
+                row["reason"] = "a lookup returned no value (land or outside the data)"
+            else:
+                row["reason"] = ""
             rows.append(row)
     return pd.DataFrame(rows)
 
