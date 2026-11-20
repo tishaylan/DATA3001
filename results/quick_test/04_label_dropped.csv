@@ -1,4 +1,0 @@
-year_group,now_offset_days,kept,dropped: no satellite event (false alarm),dropped: no drifter reading on the 'now' day,dropped: the event had ended before 'now'
-tune,0,21,3,0,1
-tune,5,12,3,1,9
-tune,10,6,3,4,12

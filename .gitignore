@@ -1,0 +1,12 @@
+# large downloaded and intermediate data (made by the notebooks)
+data_cache/*.nc
+data_cache/*.parquet
+data_cache/*.csv
+
+# quick-test outputs (code checks, not results)
+results/quick_test/
+figures/quick_test/
+data_cache/quick_test/
+
+# Python cache
+__pycache__/
