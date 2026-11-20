@@ -1,0 +1,641 @@
+share_of_drifters,drifters_kept,repeat,kind,year_group,events_counted,share_covered
+0.25,194,0,warm,tune,all events (as file 02),0.03408579391455087
+0.25,194,0,warm,tune,events inside the box,0.054160527832938316
+0.25,194,0,warm,test,all events (as file 02),0.020218093986431287
+0.25,194,0,warm,test,events inside the box,0.03150785044085058
+0.25,194,0,cold,tune,all events (as file 02),0.02409687678382125
+0.25,194,0,cold,tune,events inside the box,0.03682850664682481
+0.25,194,0,cold,test,all events (as file 02),0.01903891554337065
+0.25,194,0,cold,test,events inside the box,0.02940143318814107
+0.25,194,1,warm,tune,all events (as file 02),0.02795628896784883
+0.25,194,1,warm,tune,events inside the box,0.04453590417013644
+0.25,194,1,warm,test,all events (as file 02),0.025048840265691045
+0.25,194,1,warm,test,events inside the box,0.040030175868734974
+0.25,194,1,cold,tune,all events (as file 02),0.026383874626555864
+0.25,194,1,cold,tune,events inside the box,0.03997468992225353
+0.25,194,1,cold,test,all events (as file 02),0.024108706768062493
+0.25,194,1,cold,test,events inside the box,0.03726991709990164
+0.25,194,2,warm,tune,all events (as file 02),0.02686447089921753
+0.25,194,2,warm,tune,events inside the box,0.0423419383767856
+0.25,194,2,warm,test,all events (as file 02),0.026050509714772848
+0.25,194,2,warm,test,events inside the box,0.041680418690178696
+0.25,194,2,cold,tune,all events (as file 02),0.026409821117478298
+0.25,194,2,cold,tune,events inside the box,0.03986337245068343
+0.25,194,2,cold,test,all events (as file 02),0.021889313184721
+0.25,194,2,cold,test,events inside the box,0.03361669242658424
+0.25,194,3,warm,tune,all events (as file 02),0.022918602089778094
+0.25,194,3,warm,tune,events inside the box,0.03651271539299212
+0.25,194,3,warm,test,all events (as file 02),0.03237310410968636
+0.25,194,3,warm,test,events inside the box,0.05083926634919138
+0.25,194,3,cold,tune,all events (as file 02),0.024727005849080382
+0.25,194,3,cold,tune,events inside the box,0.03733822349033003
+0.25,194,3,cold,test,all events (as file 02),0.01672160753723468
+0.25,194,3,cold,test,events inside the box,0.025396936911620066
+0.25,194,4,warm,tune,all events (as file 02),0.026835738844779865
+0.25,194,4,warm,tune,events inside the box,0.04256613926077766
+0.25,194,4,warm,test,all events (as file 02),0.02796149611053884
+0.25,194,4,warm,test,events inside the box,0.04439153189683625
+0.25,194,4,cold,tune,all events (as file 02),0.02391154470580386
+0.25,194,4,cold,tune,events inside the box,0.0358559434741597
+0.25,194,4,cold,test,all events (as file 02),0.012467769835830152
+0.25,194,4,cold,test,events inside the box,0.019091611634115498
+0.25,194,5,warm,tune,all events (as file 02),0.029019374982042465
+0.25,194,5,warm,tune,events inside the box,0.046153353404650564
+0.25,194,5,warm,test,all events (as file 02),0.02521933719319433
+0.25,194,5,warm,test,events inside the box,0.039876939035315195
+0.25,194,5,cold,tune,all events (as file 02),0.024890098077735685
+0.25,194,5,cold,tune,events inside the box,0.037871375591007894
+0.25,194,5,cold,test,all events (as file 02),0.019060674303991644
+0.25,194,5,cold,test,events inside the box,0.028716453561894055
+0.25,194,6,warm,tune,all events (as file 02),0.027831783398618946
+0.25,194,6,warm,tune,events inside the box,0.04437576068157069
+0.25,194,6,warm,test,all events (as file 02),0.02757077398501048
+0.25,194,6,warm,test,events inside the box,0.04329529916544863
+0.25,194,6,cold,tune,all events (as file 02),0.023618720022536382
+0.25,194,6,cold,tune,events inside the box,0.035463402916517756
+0.25,194,6,cold,test,all events (as file 02),0.018233841400393833
+0.25,194,6,cold,test,events inside the box,0.027996346775326683
+0.25,194,7,warm,tune,all events (as file 02),0.02809037188855794
+0.25,194,7,warm,tune,events inside the box,0.04504836333354686
+0.25,194,7,warm,test,all events (as file 02),0.024082691009839095
+0.25,194,7,warm,test,events inside the box,0.03827384600876986
+0.25,194,7,cold,tune,all events (as file 02),0.02575745220285708
+0.25,194,7,cold,tune,events inside the box,0.03945911426445516
+0.25,194,7,cold,test,all events (as file 02),0.018016253794183885
+0.25,194,7,cold,test,events inside the box,0.02703034986651679
+0.25,194,8,warm,tune,all events (as file 02),0.029124725848313906
+0.25,194,8,warm,tune,events inside the box,0.04772275959259496
+0.25,194,8,warm,test,all events (as file 02),0.02221432884594892
+0.25,194,8,warm,test,events inside the box,0.0350558725069546
+0.25,194,8,cold,tune,all events (as file 02),0.024827085171209774
+0.25,194,8,cold,tune,events inside the box,0.03757257606205656
+0.25,194,8,cold,test,all events (as file 02),0.021008083379570698
+0.25,194,8,cold,test,events inside the box,0.03280876773921596
+0.25,194,9,warm,tune,all events (as file 02),0.027285874364303294
+0.25,194,9,warm,tune,events inside the box,0.04283838319133944
+0.25,194,9,warm,test,all events (as file 02),0.026157070294462403
+0.25,194,9,warm,test,events inside the box,0.04157433165165732
+0.25,194,9,cold,tune,all events (as file 02),0.026750832141030297
+0.25,194,9,cold,tune,events inside the box,0.04040824217994762
+0.25,194,9,cold,test,all events (as file 02),0.015024424208797066
+0.25,194,9,cold,test,events inside the box,0.023254180132078122
+0.25,194,10,warm,tune,all events (as file 02),0.02671123327554998
+0.25,194,10,warm,tune,events inside the box,0.042710268400486834
+0.25,194,10,warm,test,all events (as file 02),0.026867474159059424
+0.25,194,10,warm,test,events inside the box,0.04232872837003159
+0.25,194,10,cold,tune,all events (as file 02),0.021732039468319336
+0.25,194,10,cold,tune,events inside the box,0.032844512927473736
+0.25,194,10,cold,test,all events (as file 02),0.02358649651315861
+0.25,194,10,cold,test,events inside the box,0.03644442883237319
+0.25,194,11,warm,tune,all events (as file 02),0.02954612931339967
+0.25,194,11,warm,tune,events inside the box,0.047018128242905646
+0.25,194,11,warm,test,all events (as file 02),0.028039640535644512
+0.25,194,11,warm,test,events inside the box,0.044415106794285446
+0.25,194,11,cold,tune,all events (as file 02),0.02852260680687656
+0.25,194,11,cold,tune,events inside the box,0.04317946134061389
+0.25,194,11,cold,test,all events (as file 02),0.017211179651207067
+0.25,194,11,cold,test,events inside the box,0.026661514683153014
+0.25,194,12,warm,tune,all events (as file 02),0.031547795772557057
+0.25,194,12,warm,tune,events inside the box,0.05110178720133239
+0.25,194,12,warm,test,all events (as file 02),0.019990764749760238
+0.25,194,12,warm,test,events inside the box,0.031720024517893346
+0.25,194,12,cold,tune,all events (as file 02),0.02575745220285708
+0.25,194,12,cold,tune,events inside the box,0.03883807994937984
+0.25,194,12,cold,test,all events (as file 02),0.022378885298693387
+0.25,194,12,cold,test,events inside the box,0.03423141773219053
+0.25,194,13,warm,tune,all events (as file 02),0.028483043299206038
+0.25,194,13,warm,tune,events inside the box,0.04584908077637563
+0.25,194,13,warm,test,all events (as file 02),0.022910524633254006
+0.25,194,13,warm,test,events inside the box,0.036187467584516006
+0.25,194,13,cold,tune,all events (as file 02),0.020019571067438638
+0.25,194,13,cold,tune,events inside the box,0.030167034795498086
+0.25,194,13,cold,test,all events (as file 02),0.017559319821142987
+0.25,194,13,cold,test,events inside the box,0.02703034986651679
+0.25,194,14,warm,tune,all events (as file 02),0.031509486366640166
+0.25,194,14,warm,tune,events inside the box,0.050573313689065404
+0.25,194,14,warm,test,all events (as file 02),0.02218591269136504
+0.25,194,14,warm,test,events inside the box,0.03518553444292517
+0.25,194,14,cold,tune,all events (as file 02),0.025872358091227864
+0.25,194,14,cold,tune,events inside the box,0.0393243615357124
+0.25,194,14,cold,test,all events (as file 02),0.026415135393887963
+0.25,194,14,cold,test,events inside the box,0.04125684979626247
+0.25,194,15,warm,tune,all events (as file 02),0.02433605010870294
+0.25,194,15,warm,tune,events inside the box,0.039010953814617895
+0.25,194,15,warm,test,all events (as file 02),0.027251092245941817
+0.25,194,15,warm,test,events inside the box,0.04297703804988448
+0.25,194,15,cold,tune,all events (as file 02),0.025642546314486297
+0.25,194,15,cold,tune,events inside the box,0.03885565639225933
+0.25,194,15,cold,test,all events (as file 02),0.019452331995169554
+0.25,194,15,cold,test,events inside the box,0.029840522692145568
+0.25,194,16,warm,tune,all events (as file 02),0.027056017928801968
+0.25,194,16,warm,tune,events inside the box,0.04315867016847095
+0.25,194,16,warm,test,all events (as file 02),0.026704081270202108
+0.25,194,16,warm,test,events inside the box,0.04241124051110377
+0.25,194,16,cold,tune,all events (as file 02),0.02443788780737325
+0.25,194,16,cold,tune,events inside the box,0.036740624432427364
+0.25,194,16,cold,test,all events (as file 02),0.018571102190019256
+0.25,194,16,cold,test,events inside the box,0.028874525783335676
+0.25,194,17,warm,tune,all events (as file 02),0.027870092804535833
+0.25,194,17,warm,tune,events inside the box,0.04480814810069823
+0.25,194,17,warm,test,all events (as file 02),0.020232302063723225
+0.25,194,17,warm,test,events inside the box,0.032203309915601865
+0.25,194,17,cold,tune,all events (as file 02),0.024945697701140905
+0.25,194,17,cold,tune,events inside the box,0.03799441069116432
+0.25,194,17,cold,test,all events (as file 02),0.018190323879151843
+0.25,194,17,cold,test,events inside the box,0.02717085850779823
+0.25,194,18,warm,tune,all events (as file 02),0.02389549194065873
+0.25,194,18,warm,tune,events inside the box,0.03832233681378515
+0.25,194,18,warm,test,all events (as file 02),0.02731502859375555
+0.25,194,18,warm,test,events inside the box,0.042918100806261496
+0.25,194,18,cold,tune,all events (as file 02),0.02391154470580386
+0.25,194,18,cold,tune,events inside the box,0.03594382568855715
+0.25,194,18,cold,test,all events (as file 02),0.02248767910179836
+0.25,194,18,cold,test,events inside the box,0.03433679921315161
+0.25,194,19,warm,tune,all events (as file 02),0.023866759886221063
+0.25,194,19,warm,tune,events inside the box,0.038290308116072
+0.25,194,19,warm,test,all events (as file 02),0.027719958796575853
+0.25,194,19,warm,test,events inside the box,0.04350747324249139
+0.25,194,19,cold,tune,all events (as file 02),0.02338149496267412
+0.25,194,19,cold,tune,events inside the box,0.035234909159084386
+0.25,194,19,cold,test,all events (as file 02),0.020028939151625923
+0.25,194,19,cold,test,events inside the box,0.030525502318392583
+0.5,387,0,warm,tune,all events (as file 02),0.05632440404930421
+0.5,387,0,warm,tune,events inside the box,0.08974441099224906
+0.5,387,0,warm,test,all events (as file 02),0.04968564628991582
+0.5,387,0,warm,test,events inside the box,0.07855155830072139
+0.5,387,0,cold,tune,all events (as file 02),0.046599897696692934
+0.5,387,0,cold,tune,events inside the box,0.07015344234633795
+0.5,387,0,cold,test,all events (as file 02),0.02892827224561289
+0.5,387,0,cold,test,events inside the box,0.04440073064493466
+0.5,387,1,warm,tune,all events (as file 02),0.052215720264718
+0.5,387,1,warm,tune,events inside the box,0.08423547498558709
+0.5,387,1,warm,test,all events (as file 02),0.049103115120946256
+0.5,387,1,warm,test,events inside the box,0.07743175067188458
+0.5,387,1,cold,tune,all events (as file 02),0.04853105794963415
+0.5,387,1,cold,tune,events inside the box,0.07411400080851638
+0.5,387,1,cold,test,all events (as file 02),0.04126548951771707
+0.5,387,1,cold,test,events inside the box,0.06343965153856962
+0.5,387,2,warm,tune,all events (as file 02),0.0580674820185226
+0.5,387,2,warm,tune,events inside the box,0.09275510857728525
+0.5,387,2,warm,test,all events (as file 02),0.04534507867722801
+0.5,387,2,warm,test,events inside the box,0.0712079777452968
+0.5,387,2,cold,tune,all events (as file 02),0.04508017465695032
+0.5,387,2,cold,tune,events inside the box,0.06831377465828466
+0.5,387,2,cold,test,all events (as file 02),0.03516215716352797
+0.5,387,2,cold,test,events inside the box,0.05453491639735844
+0.5,387,3,warm,tune,all events (as file 02),0.05387260207062339
+0.5,387,3,warm,tune,events inside the box,0.08660559861636026
+0.5,387,3,warm,test,all events (as file 02),0.041338400880900794
+0.5,387,3,warm,test,events inside the box,0.065278891036824
+0.5,387,3,cold,tune,all events (as file 02),0.04984320906199729
+0.5,387,3,cold,tune,events inside the box,0.07521545789563108
+0.5,387,3,cold,test,all events (as file 02),0.03453115310551911
+0.5,387,3,cold,test,events inside the box,0.05314739356470423
+0.5,387,4,warm,tune,all events (as file 02),0.04912223573692931
+0.5,387,4,warm,tune,events inside the box,0.07802190762923579
+0.5,387,4,warm,test,all events (as file 02),0.05271907079174511
+0.5,387,4,warm,test,events inside the box,0.08292470177754727
+0.5,387,4,cold,tune,all events (as file 02),0.04508017465695032
+0.5,387,4,cold,tune,events inside the box,0.06780991662907261
+0.5,387,4,cold,test,all events (as file 02),0.03646768280078767
+0.5,387,4,cold,test,events inside the box,0.055852184909371924
+0.5,387,5,warm,tune,all events (as file 02),0.0554049783072989
+0.5,387,5,warm,tune,events inside the box,0.0887995644097111
+0.5,387,5,warm,test,all events (as file 02),0.042134053209249456
+0.5,387,5,warm,test,events inside the box,0.06674053467867415
+0.5,387,5,cold,tune,all events (as file 02),0.049094467466807026
+0.5,387,5,cold,tune,events inside the box,0.07447138848039933
+0.5,387,5,cold,test,all events (as file 02),0.03378047586409478
+0.5,387,5,cold,test,events inside the box,0.051285654067725166
+0.5,387,6,warm,tune,all events (as file 02),0.05284782546234664
+0.5,387,6,warm,tune,events inside the box,0.0839632310550253
+0.5,387,6,warm,test,all events (as file 02),0.047526018541540864
+0.5,387,6,warm,test,events inside the box,0.07531000990145693
+0.5,387,6,cold,tune,all events (as file 02),0.03975743737629084
+0.5,387,6,cold,tune,events inside the box,0.059548988475712286
+0.5,387,6,cold,test,all events (as file 02),0.0385021269188507
+0.5,387,6,cold,test,events inside the box,0.05920682871996628
+0.5,387,7,warm,tune,all events (as file 02),0.05559652533688334
+0.5,387,7,warm,tune,events inside the box,0.0887995644097111
+0.5,387,7,warm,test,all events (as file 02),0.05279011117820481
+0.5,387,7,warm,test,events inside the box,0.08317223820076383
+0.5,387,7,cold,tune,all events (as file 02),0.04722261347883137
+0.5,387,7,cold,tune,events inside the box,0.07179391034842368
+0.5,387,7,cold,test,all events (as file 02),0.04539965403570612
+0.5,387,7,cold,test,events inside the box,0.06972741323591401
+0.5,387,8,warm,tune,all events (as file 02),0.05251261816057388
+0.5,387,8,warm,tune,events inside the box,0.08391518800845557
+0.5,387,8,warm,test,all events (as file 02),0.054196710830106916
+0.5,387,8,warm,test,events inside the box,0.08562402753548022
+0.5,387,8,cold,tune,all events (as file 02),0.04373466377054406
+0.5,387,8,cold,tune,events inside the box,0.06633349542719544
+0.5,387,8,cold,test,all events (as file 02),0.04350664186167956
+0.5,387,8,cold,test,events inside the box,0.06698749473092595
+0.5,387,9,warm,tune,all events (as file 02),0.05217741085880111
+0.5,387,9,warm,tune,events inside the box,0.08399525975273846
+0.5,387,9,warm,test,all events (as file 02),0.05311689695591944
+0.5,387,9,warm,test,events inside the box,0.08425668348342685
+0.5,387,9,cold,tune,all events (as file 02),0.04108441505489536
+0.5,387,9,cold,tune,events inside the box,0.06210929032182467
+0.5,387,9,cold,test,all events (as file 02),0.035782281841226324
+0.5,387,9,cold,test,events inside the box,0.05446466207671772
+0.5,387,10,warm,tune,all events (as file 02),0.04854759464817599
+0.5,387,10,warm,tune,events inside the box,0.07834219460636731
+0.5,387,10,warm,test,all events (as file 02),0.05373494831811885
+0.5,387,10,warm,test,events inside the box,0.08496393040690273
+0.5,387,10,cold,tune,all events (as file 02),0.046003128405476934
+0.5,387,10,cold,tune,events inside the box,0.06979605467445499
+0.5,387,10,cold,test,all events (as file 02),0.042135839942556874
+0.5,387,10,cold,test,events inside the box,0.06503793733314599
+0.5,387,11,warm,tune,all events (as file 02),0.0546196354860027
+0.5,387,11,warm,tune,events inside the box,0.08745435910575876
+0.5,387,11,warm,test,all events (as file 02),0.05118459844421554
+0.5,387,11,warm,test,events inside the box,0.0803550379555849
+0.5,387,11,cold,tune,all events (as file 02),0.046325606221227195
+0.5,387,11,cold,tune,events inside the box,0.06984878400309345
+0.5,387,11,cold,test,all events (as file 02),0.04165714720889498
+0.5,387,11,cold,test,events inside the box,0.06324645215680764
+0.5,387,12,warm,tune,all events (as file 02),0.05565398944575867
+0.5,387,12,warm,tune,events inside the box,0.08932803792197809
+0.5,387,12,warm,test,all events (as file 02),0.04884736972969133
+0.5,387,12,warm,test,events inside the box,0.07724315149229101
+0.5,387,12,cold,tune,all events (as file 02),0.052804815668715206
+0.5,387,12,cold,tune,events inside the box,0.07956855691545145
+0.5,387,12,cold,test,all events (as file 02),0.037490344549974436
+0.5,387,12,cold,test,events inside the box,0.05774905156667135
+0.5,387,13,warm,tune,all events (as file 02),0.05451428461973126
+0.5,387,13,warm,tune,events inside the box,0.08774261738517712
+0.5,387,13,warm,test,all events (as file 02),0.049621709942102084
+0.5,387,13,warm,test,events inside the box,0.07824508463388184
+0.5,387,13,cold,tune,all events (as file 02),0.04757845106862476
+0.5,387,13,cold,tune,events inside the box,0.07205169817732288
+0.5,387,13,cold,test,all events (as file 02),0.035390624150048414
+0.5,387,13,cold,test,events inside the box,0.053551355908388366
+0.5,387,14,warm,tune,all events (as file 02),0.058603813701359024
+0.5,387,14,warm,tune,events inside the box,0.09344372557811799
+0.5,387,14,warm,test,all events (as file 02),0.04268106418498917
+0.5,387,14,warm,test,events inside the box,0.06743599415342544
+0.5,387,14,cold,tune,all events (as file 02),0.04318608081961258
+0.5,387,14,cold,tune,events inside the box,0.0650445562826995
+0.5,387,14,cold,test,all events (as file 02),0.04007963706387284
+0.5,387,14,cold,test,events inside the box,0.06138471265982858
+0.5,387,15,warm,tune,all events (as file 02),0.05476329575819103
+0.5,387,15,warm,tune,events inside the box,0.0877586317340337
+0.5,387,15,warm,test,all events (as file 02),0.0513835115263027
+0.5,387,15,warm,test,events inside the box,0.08109764722523458
+0.5,387,15,cold,tune,all events (as file 02),0.045569451342916234
+0.5,387,15,cold,tune,events inside the box,0.0687531857302719
+0.5,387,15,cold,test,all events (as file 02),0.03863267948257667
+0.5,387,15,cold,test,events inside the box,0.059277083040607
+0.5,387,16,warm,tune,all events (as file 02),0.050482219646978826
+0.5,387,16,warm,tune,events inside the box,0.08192940875024021
+0.5,387,16,warm,test,all events (as file 02),0.04986324725606507
+0.5,387,16,warm,test,events inside the box,0.07902305624970532
+0.5,387,16,cold,tune,all events (as file 02),0.045343346207735016
+0.5,387,16,cold,tune,events inside the box,0.06908127933068905
+0.5,387,16,cold,test,all events (as file 02),0.043463124340437566
+0.5,387,16,cold,test,events inside the box,0.06744414781509063
+0.5,387,17,warm,tune,all events (as file 02),0.05367147768955973
+0.5,387,17,warm,tune,events inside the box,0.08628531163922874
+0.5,387,17,warm,test,all events (as file 02),0.05180975384506092
+0.5,387,17,warm,test,events inside the box,0.08205243057192702
+0.5,387,17,cold,tune,all events (as file 02),0.05268249649722372
+0.5,387,17,cold,tune,events inside the box,0.0801192854590088
+0.5,387,17,cold,test,all events (as file 02),0.040721520502192195
+0.5,387,17,cold,test,events inside the box,0.06249121820991991
+0.5,387,18,warm,tune,all events (as file 02),0.05206248264105044
+0.5,387,18,warm,tune,events inside the box,0.08380308756645954
+0.5,387,18,warm,test,all events (as file 02),0.05246332540049018
+0.5,387,18,warm,test,events inside the box,0.08300721391861945
+0.5,387,18,cold,tune,all events (as file 02),0.04210744812555136
+0.5,387,18,cold,tune,events inside the box,0.06354469982364969
+0.5,387,18,cold,test,all events (as file 02),0.04401797273627294
+0.5,387,18,cold,test,events inside the box,0.06797105521989602
+0.5,387,19,warm,tune,all events (as file 02),0.04590424563991074
+0.5,387,19,warm,tune,events inside the box,0.07360194734482096
+0.5,387,19,warm,test,all events (as file 02),0.04614073100557667
+0.5,387,19,warm,test,events inside the box,0.07299966995143571
+0.5,387,19,cold,tune,all events (as file 02),0.04498009533482093
+0.5,387,19,cold,tune,events inside the box,0.06775718730043413
+0.5,387,19,cold,test,all events (as file 02),0.03688109925258657
+0.5,387,19,cold,test,events inside the box,0.0564844737951384
+0.75,580,0,warm,tune,all events (as file 02),0.07334335762788159
+0.75,580,0,warm,tune,events inside the box,0.11706489014156685
+0.75,580,0,warm,test,all events (as file 02),0.06478883245124853
+0.75,580,0,warm,test,events inside the box,0.10255080390400302
+0.75,580,0,cold,tune,all events (as file 02),0.07020749779454827
+0.75,580,0,cold,tune,events inside the box,0.1060796915920156
+0.75,580,0,cold,test,all events (as file 02),0.055484839583537324
+0.75,580,0,cold,test,events inside the box,0.08493747365462977
+0.75,580,1,warm,tune,all events (as file 02),0.07415743250361545
+0.75,580,1,warm,tune,events inside the box,0.11868233937608097
+0.75,580,1,warm,test,all events (as file 02),0.07226228110680923
+0.75,580,1,warm,test,events inside the box,0.11400820406431232
+0.75,580,1,cold,tune,all events (as file 02),0.07245372258011906
+0.75,580,1,cold,tune,events inside the box,0.10990549732545128
+0.75,580,1,cold,test,all events (as file 02),0.05445129845404006
+0.75,580,1,cold,test,events inside the box,0.08372558662357735
+0.75,580,2,warm,tune,all events (as file 02),0.07468418683497266
+0.75,580,2,warm,tune,events inside the box,0.1195791429120492
+0.75,580,2,warm,test,all events (as file 02),0.06378716300216673
+0.75,580,2,warm,test,events inside the box,0.10046442547974917
+0.75,580,2,cold,tune,all events (as file 02),0.06967374140985819
+0.75,580,2,cold,tune,events inside the box,0.10543522201976764
+0.75,580,2,cold,test,all events (as file 02),0.05401612324162016
+0.75,580,2,cold,test,events inside the box,0.0834270057608543
+0.75,580,3,warm,tune,all events (as file 02),0.07429151542432456
+0.75,580,3,warm,tune,events inside the box,0.1197713150983281
+0.75,580,3,warm,test,all events (as file 02),0.06802827407381096
+0.75,580,3,warm,test,events inside the box,0.10752510726578339
+0.75,580,3,cold,tune,all events (as file 02),0.06951064918120288
+0.75,580,3,cold,tune,events inside the box,0.10534733980537019
+0.75,580,3,cold,test,all events (as file 02),0.060728700893197124
+0.75,580,3,cold,test,events inside the box,0.09312210200927357
+0.75,580,4,warm,tune,all events (as file 02),0.07215576604445807
+0.75,580,4,warm,tune,events inside the box,0.11551149830247902
+0.75,580,4,warm,test,all events (as file 02),0.0724825063048343
+0.75,580,4,warm,test,events inside the box,0.1141614408977321
+0.75,580,4,cold,tune,all events (as file 02),0.06551118293758756
+0.75,580,4,cold,tune,events inside the box,0.09918972598325551
+0.75,580,4,cold,test,all events (as file 02),0.06137058433151648
+0.75,580,4,cold,test,events inside the box,0.0937895180553604
+0.75,580,5,warm,tune,all events (as file 02),0.06849721777939528
+0.75,580,5,warm,tune,events inside the box,0.1095861892255461
+0.75,580,5,warm,test,all events (as file 02),0.06683479558128796
+0.75,580,5,warm,test,events inside the box,0.10545051629025413
+0.75,580,5,cold,tune,all events (as file 02),0.06815772501167593
+0.75,580,5,cold,tune,events inside the box,0.10302139053098434
+0.75,580,5,cold,test,all events (as file 02),0.05127451940337478
+0.75,580,5,cold,test,events inside the box,0.07842138541520303
+0.75,580,6,warm,tune,all events (as file 02),0.08005708101481616
+0.75,580,6,warm,tune,events inside the box,0.1283229773877394
+0.75,580,6,warm,test,all events (as file 02),0.0666571946151387
+0.75,580,6,warm,test,events inside the box,0.10520297986703758
+0.75,580,6,cold,tune,all events (as file 02),0.06764250183478757
+0.75,580,6,cold,tune,events inside the box,0.10210741550125085
+0.75,580,6,cold,test,all events (as file 02),0.0564639838114821
+0.75,580,6,cold,test,events inside the box,0.08669383167064774
+0.75,580,7,warm,tune,all events (as file 02),0.067233007384138
+0.75,580,7,warm,tune,events inside the box,0.10776055345589648
+0.75,580,7,warm,test,all events (as file 02),0.06625936845096438
+0.75,580,7,warm,test,events inside the box,0.10454288273846009
+0.75,580,7,cold,tune,all events (as file 02),0.0673200240190373
+0.75,580,7,cold,tune,events inside the box,0.10196094514392177
+0.75,580,7,cold,test,all events (as file 02),0.050034270047978065
+0.75,580,7,cold,test,events inside the box,0.07682309962062667
+0.75,580,8,warm,tune,all events (as file 02),0.08095735205386302
+0.75,580,8,warm,tune,events inside the box,0.1294439818076997
+0.75,580,8,warm,test,all events (as file 02),0.06976165950342769
+0.75,580,8,warm,test,events inside the box,0.11049554434438211
+0.75,580,8,cold,tune,all events (as file 02),0.06863958841452114
+0.75,580,8,cold,tune,events inside the box,0.10359555433171434
+0.75,580,8,cold,test,all events (as file 02),0.05428810774938259
+0.75,580,8,cold,test,events inside the box,0.08370802304341717
+0.75,580,9,warm,tune,all events (as file 02),0.0770593700018197
+0.75,580,9,warm,tune,events inside the box,0.12347062968419704
+0.75,580,9,warm,test,all events (as file 02),0.06673533904024438
+0.75,580,9,warm,test,events inside the box,0.10560375312367391
+0.75,580,9,cold,tune,all events (as file 02),0.06677514770966618
+0.75,580,9,cold,tune,events inside the box,0.1007423117709438
+0.75,580,9,cold,test,all events (as file 02),0.04974052677959463
+0.75,580,9,cold,test,events inside the box,0.07561121258957426
+0.75,580,10,warm,tune,all events (as file 02),0.07792133163494967
+0.75,580,10,warm,tune,events inside the box,0.12470373454615336
+0.75,580,10,warm,test,all events (as file 02),0.06936383333925336
+0.75,580,10,warm,test,events inside the box,0.10957612334386345
+0.75,580,10,cold,tune,all events (as file 02),0.0697515808826255
+0.75,580,10,cold,tune,events inside the box,0.1052008694480411
+0.75,580,10,cold,test,all events (as file 02),0.048641709368234386
+0.75,580,10,cold,test,events inside the box,0.07480328790220599
+0.75,580,11,warm,tune,all events (as file 02),0.07459799067165966
+0.75,580,11,warm,tune,events inside the box,0.11956312856319262
+0.75,580,11,warm,test,all events (as file 02),0.06927148083685575
+0.75,580,11,warm,test,events inside the box,0.10948182375406668
+0.75,580,11,cold,tune,all events (as file 02),0.0659077935845448
+0.75,580,11,cold,tune,events inside the box,0.09964085468382909
+0.75,580,11,cold,test,all events (as file 02),0.05465800667993951
+0.75,580,11,cold,test,events inside the box,0.08476183785302796
+0.75,580,12,warm,tune,all events (as file 02),0.07706894735329892
+0.75,580,12,warm,tune,events inside the box,0.12331048619563129
+0.75,580,12,warm,test,all events (as file 02),0.06866053351330231
+0.75,580,12,warm,test,events inside the box,0.10833844122778066
+0.75,580,12,cold,tune,all events (as file 02),0.06842460320402097
+0.75,580,12,cold,tune,events inside the box,0.10353696618878272
+0.75,580,12,cold,test,all events (as file 02),0.05736697237725339
+0.75,580,12,cold,test,events inside the box,0.08808135450330196
+0.75,580,13,warm,tune,all events (as file 02),0.0704222654267189
+0.75,580,13,warm,tune,events inside the box,0.11229261418230735
+0.75,580,13,warm,test,all events (as file 02),0.06800696195787305
+0.75,580,13,warm,test,events inside the box,0.10730114574001604
+0.75,580,13,cold,tune,all events (as file 02),0.06737933028400288
+0.75,580,13,cold,tune,events inside the box,0.10171487494360891
+0.75,580,13,cold,test,all events (as file 02),0.058400513506750656
+0.75,580,13,cold,test,events inside the box,0.0895215680764367
+0.75,580,14,warm,tune,all events (as file 02),0.07485657916159866
+0.75,580,14,warm,tune,events inside the box,0.11978732944718468
+0.75,580,14,warm,test,all events (as file 02),0.06873157389976202
+0.75,580,14,warm,test,events inside the box,0.10846810316375123
+0.75,580,14,cold,tune,all events (as file 02),0.06808729882202931
+0.75,580,14,cold,tune,events inside the box,0.10310341393108863
+0.75,580,14,cold,test,all events (as file 02),0.05462536853900802
+0.75,580,14,cold,test,events inside the box,0.08439300266966418
+0.75,580,15,warm,tune,all events (as file 02),0.07900357235210174
+0.75,580,15,warm,tune,events inside the box,0.12649734161808981
+0.75,580,15,warm,test,all events (as file 02),0.06928568891414769
+0.75,580,15,warm,test,events inside the box,0.1092814371257485
+0.75,580,15,cold,tune,all events (as file 02),0.07003699228277227
+0.75,580,15,cold,tune,events inside the box,0.10580432732023692
+0.75,580,15,cold,test,all events (as file 02),0.057780388829052294
+0.75,580,15,cold,test,events inside the box,0.08855557116762681
+0.75,580,16,warm,tune,all events (as file 02),0.07773936195684446
+0.75,580,16,warm,tune,events inside the box,0.12473576324386651
+0.75,580,16,warm,test,all events (as file 02),0.06772280041203424
+0.75,580,16,warm,test,events inside the box,0.10698288462445188
+0.75,580,16,cold,tune,all events (as file 02),0.0669308266552008
+0.75,580,16,cold,tune,events inside the box,0.10134576964313963
+0.75,580,16,cold,test,all events (as file 02),0.06150113689524245
+0.75,580,16,cold,test,events inside the box,0.09465013348320922
+0.75,580,17,warm,tune,all events (as file 02),0.07676247210596382
+0.75,580,17,warm,tune,events inside the box,0.12319838575363526
+0.75,580,17,warm,test,all events (as file 02),0.06899442332966291
+0.75,580,17,warm,test,events inside the box,0.10925786222829931
+0.75,580,17,cold,tune,all events (as file 02),0.07103037222094549
+0.75,580,17,cold,tune,events inside the box,0.10738034836509787
+0.75,580,17,cold,test,all events (as file 02),0.058367875365819166
+0.75,580,17,cold,test,events inside the box,0.08983771251931993
+0.75,580,18,warm,tune,all events (as file 02),0.07986553398523172
+0.75,580,18,warm,tune,events inside the box,0.12782653257318558
+0.75,580,18,warm,test,all events (as file 02),0.06790750541682947
+0.75,580,18,warm,test,events inside the box,0.10704182186807487
+0.75,580,18,cold,tune,all events (as file 02),0.06577064784681191
+0.75,580,18,cold,tune,events inside the box,0.10000995998429837
+0.75,580,18,cold,test,all events (as file 02),0.05663805389645006
+0.75,580,18,cold,test,events inside the box,0.08711535759449206
+0.75,580,19,warm,tune,all events (as file 02),0.07404250428586479
+0.75,580,19,warm,tune,events inside the box,0.1188584972135033
+0.75,580,19,warm,test,all events (as file 02),0.0748197350193585
+0.75,580,19,warm,test,events inside the box,0.11803951152812485
+0.75,580,19,cold,tune,all events (as file 02),0.06797980621677922
+0.75,580,19,cold,tune,events inside the box,0.1028514849164826
+0.75,580,19,cold,test,all events (as file 02),0.05823732280209319
+0.75,580,19,cold,test,events inside the box,0.08915273289307292
+1.0,774,0,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,0,warm,tune,events inside the box,0.155915700467619
+1.0,774,0,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,0,warm,test,events inside the box,0.1352020368711396
+1.0,774,0,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,0,cold,tune,events inside the box,0.13144249866711974
+1.0,774,0,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,0,cold,test,events inside the box,0.10891176057327526
+1.0,774,1,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,1,warm,tune,events inside the box,0.155915700467619
+1.0,774,1,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,1,warm,test,events inside the box,0.1352020368711396
+1.0,774,1,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,1,cold,tune,events inside the box,0.13144249866711974
+1.0,774,1,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,1,cold,test,events inside the box,0.10891176057327526
+1.0,774,2,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,2,warm,tune,events inside the box,0.155915700467619
+1.0,774,2,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,2,warm,test,events inside the box,0.1352020368711396
+1.0,774,2,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,2,cold,tune,events inside the box,0.13144249866711974
+1.0,774,2,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,2,cold,test,events inside the box,0.10891176057327526
+1.0,774,3,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,3,warm,tune,events inside the box,0.155915700467619
+1.0,774,3,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,3,warm,test,events inside the box,0.1352020368711396
+1.0,774,3,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,3,cold,tune,events inside the box,0.13144249866711974
+1.0,774,3,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,3,cold,test,events inside the box,0.10891176057327526
+1.0,774,4,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,4,warm,tune,events inside the box,0.155915700467619
+1.0,774,4,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,4,warm,test,events inside the box,0.1352020368711396
+1.0,774,4,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,4,cold,tune,events inside the box,0.13144249866711974
+1.0,774,4,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,4,cold,test,events inside the box,0.10891176057327526
+1.0,774,5,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,5,warm,tune,events inside the box,0.155915700467619
+1.0,774,5,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,5,warm,test,events inside the box,0.1352020368711396
+1.0,774,5,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,5,cold,tune,events inside the box,0.13144249866711974
+1.0,774,5,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,5,cold,test,events inside the box,0.10891176057327526
+1.0,774,6,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,6,warm,tune,events inside the box,0.155915700467619
+1.0,774,6,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,6,warm,test,events inside the box,0.1352020368711396
+1.0,774,6,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,6,cold,tune,events inside the box,0.13144249866711974
+1.0,774,6,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,6,cold,test,events inside the box,0.10891176057327526
+1.0,774,7,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,7,warm,tune,events inside the box,0.155915700467619
+1.0,774,7,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,7,warm,test,events inside the box,0.1352020368711396
+1.0,774,7,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,7,cold,tune,events inside the box,0.13144249866711974
+1.0,774,7,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,7,cold,test,events inside the box,0.10891176057327526
+1.0,774,8,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,8,warm,tune,events inside the box,0.155915700467619
+1.0,774,8,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,8,warm,test,events inside the box,0.1352020368711396
+1.0,774,8,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,8,cold,tune,events inside the box,0.13144249866711974
+1.0,774,8,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,8,cold,test,events inside the box,0.10891176057327526
+1.0,774,9,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,9,warm,tune,events inside the box,0.155915700467619
+1.0,774,9,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,9,warm,test,events inside the box,0.1352020368711396
+1.0,774,9,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,9,cold,tune,events inside the box,0.13144249866711974
+1.0,774,9,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,9,cold,test,events inside the box,0.10891176057327526
+1.0,774,10,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,10,warm,tune,events inside the box,0.155915700467619
+1.0,774,10,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,10,warm,test,events inside the box,0.1352020368711396
+1.0,774,10,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,10,cold,tune,events inside the box,0.13144249866711974
+1.0,774,10,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,10,cold,test,events inside the box,0.10891176057327526
+1.0,774,11,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,11,warm,tune,events inside the box,0.155915700467619
+1.0,774,11,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,11,warm,test,events inside the box,0.1352020368711396
+1.0,774,11,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,11,cold,tune,events inside the box,0.13144249866711974
+1.0,774,11,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,11,cold,test,events inside the box,0.10891176057327526
+1.0,774,12,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,12,warm,tune,events inside the box,0.155915700467619
+1.0,774,12,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,12,warm,test,events inside the box,0.1352020368711396
+1.0,774,12,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,12,cold,tune,events inside the box,0.13144249866711974
+1.0,774,12,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,12,cold,test,events inside the box,0.10891176057327526
+1.0,774,13,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,13,warm,tune,events inside the box,0.155915700467619
+1.0,774,13,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,13,warm,test,events inside the box,0.1352020368711396
+1.0,774,13,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,13,cold,tune,events inside the box,0.13144249866711974
+1.0,774,13,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,13,cold,test,events inside the box,0.10891176057327526
+1.0,774,14,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,14,warm,tune,events inside the box,0.155915700467619
+1.0,774,14,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,14,warm,test,events inside the box,0.1352020368711396
+1.0,774,14,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,14,cold,tune,events inside the box,0.13144249866711974
+1.0,774,14,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,14,cold,test,events inside the box,0.10891176057327526
+1.0,774,15,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,15,warm,tune,events inside the box,0.155915700467619
+1.0,774,15,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,15,warm,test,events inside the box,0.1352020368711396
+1.0,774,15,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,15,cold,tune,events inside the box,0.13144249866711974
+1.0,774,15,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,15,cold,test,events inside the box,0.10891176057327526
+1.0,774,16,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,16,warm,tune,events inside the box,0.155915700467619
+1.0,774,16,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,16,warm,test,events inside the box,0.1352020368711396
+1.0,774,16,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,16,cold,tune,events inside the box,0.13144249866711974
+1.0,774,16,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,16,cold,test,events inside the box,0.10891176057327526
+1.0,774,17,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,17,warm,tune,events inside the box,0.155915700467619
+1.0,774,17,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,17,warm,test,events inside the box,0.1352020368711396
+1.0,774,17,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,17,cold,tune,events inside the box,0.13144249866711974
+1.0,774,17,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,17,cold,test,events inside the box,0.10891176057327526
+1.0,774,18,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,18,warm,tune,events inside the box,0.155915700467619
+1.0,774,18,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,18,warm,test,events inside the box,0.1352020368711396
+1.0,774,18,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,18,cold,tune,events inside the box,0.13144249866711974
+1.0,774,18,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,18,cold,test,events inside the box,0.10891176057327526
+1.0,774,19,warm,tune,all events (as file 02),0.09737293248924943
+1.0,774,19,warm,tune,events inside the box,0.155915700467619
+1.0,774,19,warm,test,all events (as file 02),0.08578837068873654
+1.0,774,19,warm,test,events inside the box,0.1352020368711396
+1.0,774,19,cold,tune,all events (as file 02),0.08695039772263942
+1.0,774,19,cold,tune,events inside the box,0.13144249866711974
+1.0,774,19,cold,test,all events (as file 02),0.07097707714568578
+1.0,774,19,cold,test,events inside the box,0.10891176057327526

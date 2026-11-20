@@ -1,0 +1,4 @@
+now_offset_days,alarms,unclear (gaps),share,no reading on the now day,gap too long,too many missing days,lookup with no value (land)
+0,25,2,0.08,0,2,0,0
+5,25,3,0.12,1,2,0,0
+10,25,6,0.24,5,1,0,0

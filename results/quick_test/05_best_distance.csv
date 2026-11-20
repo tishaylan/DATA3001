@@ -1,0 +1,4 @@
+agreement_fraction,best_distance_km,note
+0.9,50,"the rule fixed in advance, chosen on the tune years"
+0.8,50,"sensitivity, not used to choose"
+0.95,25,"sensitivity, not used to choose"

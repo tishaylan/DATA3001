@@ -1,0 +1,6 @@
+year_group,kind,now_offset_days,rows,drifters,persists,share_persists,median_days_left
+tune,cold,0,10,8,5,0.5,9.5
+tune,cold,5,6,6,3,0.5,9.5
+tune,cold,10,6,6,4,0.6666666666666666,13.5
+tune,warm,0,11,11,1,0.09090909090909091,5.0
+tune,warm,5,6,5,0,0.0,0.5

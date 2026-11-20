@@ -1,0 +1,17 @@
+kind,heatwaves_used,unit,rule,covered,caught,rate,rate_lo,rate_hi
+warm,all heatwaves,cell event,headline,2160,1517,0.7023148148148148,0.5838475220630438,0.7613662989625818
+warm,all heatwaves,heatwave,headline,21,14,0.6666666666666666,0.47619047619047616,0.8571428571428571
+warm,all heatwaves,cell event,strict,2160,436,0.20185185185185187,0.1453862475215325,0.3365461771859876
+warm,all heatwaves,heatwave,strict,21,10,0.47619047619047616,0.2857142857142857,0.6666666666666666
+warm,without the largest heatwave,cell event,headline,791,508,0.6422250316055625,0.5581275493734777,0.8044930139720559
+warm,without the largest heatwave,heatwave,headline,20,13,0.65,0.45,0.9
+warm,without the largest heatwave,cell event,strict,791,165,0.20859671302149177,0.14187570608548494,0.3543826878577518
+warm,without the largest heatwave,heatwave,strict,20,9,0.45,0.25,0.65
+cold,all heatwaves,cell event,headline,633,476,0.7519747235387045,0.5758847826086957,0.8190306971117496
+cold,all heatwaves,heatwave,headline,20,10,0.5,0.3,0.75
+cold,all heatwaves,cell event,strict,633,164,0.25908372827804105,0.21884184047793734,0.3374852481777161
+cold,all heatwaves,heatwave,strict,20,10,0.5,0.3,0.75
+cold,without the largest heatwave,cell event,headline,346,255,0.7369942196531792,0.4746045918367347,0.8337211468001954
+cold,without the largest heatwave,heatwave,headline,19,9,0.47368421052631576,0.21052631578947367,0.7368421052631579
+cold,without the largest heatwave,cell event,strict,346,101,0.29190751445086704,0.22409993979530404,0.3509058862108542
+cold,without the largest heatwave,heatwave,strict,19,9,0.47368421052631576,0.21052631578947367,0.7368421052631579

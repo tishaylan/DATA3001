@@ -1,0 +1,3 @@
+kind,heatwaves,heatwaves_with_covered_events,median_cell_events,p90_cell_events,largest_cell_events,huge_heatwaves,largest_share_of_covered_cells
+warm,1668,136,23.5,1139.0,22104,16,0.15493540907585293
+cold,1650,154,48.5,1082.4000000000028,10216,16,0.08108522378908645
