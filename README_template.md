@@ -72,7 +72,7 @@ Client: Shane Elipot, NOAA Global Drifter Program · Course: DATA3001, UNSW · R
 |---|---|---|---|
 | NOAA Global Drifter Program, hourly product v2.01.1 (Elipot et al., 2016, 2022a, 2022b) | The detector: drifter position and sea surface temperature (`sst1`, the fitted non-diurnal SST) | Hourly, 2003 to 31 October 2022 | Loaded in `01_load_and_subset.ipynb` with the `clouddrift` package (`datasets.gdp1h()`) |
 | NOAA OISST v2.1 | The reference: defines the normal and the satellite events | Daily, 0.25° grid | Downloaded in `01_load_and_subset.ipynb` from the NOAA CoastWatch ERDDAP server (`ncdcOisst21Agg_LonPM180`) |
-| [TODO: confirm: NCEP/NCAR Reanalysis 1 or ERA5] | Net surface heat flux and wind, for the cause analysis | [TODO] | Downloaded in `01_load_and_subset.ipynb` [TODO: add the source address] |
+| NCEP/NCAR Reanalysis 1 (Kalnay et al., 1996) | Net surface heat flux and 10 m wind, for the cause analysis | Daily, T62 Gaussian grid (about 1.9°) | Downloaded in `01_load_and_subset.ipynb` from the NOAA PSL THREDDS server (`psl.noaa.gov/thredds`, `surface_gauss` files); saved as `data_cache/ncep2_flux_wind.nc` |
 | NOAA PMEL GOSML mixed-layer depth | Mixed-layer depth, for the cause analysis | Monthly climatology, 1° grid | Downloaded in `01_load_and_subset.ipynb` from `pmel.noaa.gov/gosml` |
  
 ### 4.2 Cleaning and quality control
@@ -81,12 +81,12 @@ Three filters are applied to the drifter data. [TODO: confirm the numbers still 
  
 1. Keep only readings with quality flag 5 (`flg_sst1 == 5`), which keeps 95.1% of readings.
 2. Keep only readings with standard uncertainty `err_sst1` of at most 0.3 K, which removes a further 0.20%.
-3. Keep only `sst1` between 2 and 32 °C, which removes 510 readings (about 0.03%) from three drifters.
+3. Keep only `sst1` between −2 and 35 °C (the range used in `01_load_and_subset.ipynb`). [TODO: the template's 2–32 °C and its count of 510 readings do not match the code; take the new count from the printed output of `01_load_and_subset.ipynb`.]
 After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain. A daily mean needs at least 12 hourly readings. [TODO: add any further steps, such as sensor faults and drogue status.]
  
 ![Figure 1: Quality of SST estimates using flags](figures/flag_counts.png)
  
-*Figure 1: Quality of SST estimates using flags.* [TODO: confirm `figures/flag_counts.png` exists.]
+*Figure 1: Quality of SST estimates using flags.*
  
 ### 4.3 Data splits
  
@@ -102,7 +102,7 @@ After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain. A daily mea
  
 ### 4.5 Where the data is stored
  
-- Downloaded and intermediate files are written to `data_cache/` when the notebooks run. [TODO: confirm the folder name and that it is excluded from the repository.]
+- Downloaded and intermediate files are written to `data_cache/` when the notebooks run. The folder name `data_cache/` is confirmed from the code. [TODO: confirm that it is excluded from the repository (`.gitignore`).]
 - Large files are not committed to the repository. [TODO: add the shared drive link if the marker needs the cached files.]
 ---
  
@@ -114,7 +114,7 @@ After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain. A daily mea
 |---|---|---|---|
 | Research questions | [TODO] | RQ1–RQ4 as in section 2.2 | [TODO] |
 | Reference for the normal | A seasonal normal for each 1° grid cell from 2003–2014 drifter data | OISST, 0.25° grid, refitted every year using only earlier years | [TODO] |
-| Heat-flux data | ERA5 | [TODO: confirm the dataset used] | [TODO] |
+| Heat-flux data | ERA5 | NCEP/NCAR Reanalysis 1 | [TODO] |
 | Baseline comparison | Raw-temperature threshold | [TODO] | [TODO] |
 | [TODO] | [TODO] | [TODO] | [TODO] |
  
@@ -156,15 +156,15 @@ After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain. A daily mea
  
 ### 6.5 Checking the detection against chance
  
-- Implemented in: `src/detection_check.py`, run from `02b_detection_check.ipynb`. [TODO: confirm]
+- Implemented in: `src/detection_check.py`, run from `02b_detection_check.ipynb`.
 - Output: `results/02b_*.csv`.
 > [TODO: How the chance baselines were built.]
  
 ### 6.6 Severity and cause (RQ2)
  
 - Implemented in: `src/cause.py`, run from `03_cause.ipynb`.
-- Planted-data test of the method: `src/synthetic_ocean.py` (made-up ocean data [TODO: confirm]), run from `03b_validate_cause.ipynb`.
-- Split by season: `src/season_split.py`, run from `03c_season_split.ipynb`. [TODO: confirm]
+- Planted-data test of the method: `src/synthetic_ocean.py` (made-up ocean data), run from `03b_validate_cause.ipynb`.
+- Split by season: `src/season_split.py`, run from `03c_season_split.ipynb`.
 - Output: `data_cache/03_cause_budget.parquet`, `results/03_*.csv`, `results/03b_*.csv`, `results/03c_*.csv`.
 > [TODO: Severity categories, the movement / flux / residual split, mixed-layer depth, Monte Carlo uncertainty, the labelling rule.]
  
@@ -179,7 +179,7 @@ After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain. A daily mea
 ### 6.8 Coverage (RQ4)
  
 - Implemented in: `src/coverage.py` and `src/coverage_figures.py`, run from `05_coverage.ipynb`.
-- Fleet-size experiment: `src/fleet_size.py`, run from `05b_fleet_size.ipynb`. [TODO: confirm]
+- Fleet-size experiment: `src/fleet_size.py`, run from `05b_fleet_size.ipynb`.
 - Output: `data_cache/05_event_coverage.parquet`, `results/05_*.csv`, `results/05b_*.csv`.
 > [TODO: Distances of 25, 50 and 100 km, the fleet-size experiment.]
  
@@ -248,29 +248,30 @@ After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain. A daily mea
 ```
 .
 ├── README.md
-├── 01_load_and_subset.ipynb      Downloads and cleans the data, cuts it to the study box
-├── 02_normal_and_extremes.ipynb  The normal, thresholds, satellite events, drifter alarms and scoring (RQ1)
-├── 02b_detection_check.ipynb     Checks the detection against chance
-├── 03_cause.ipynb                Severity and cause of each alarm (RQ2)
-├── 03b_validate_cause.ipynb      Planted-data test of the cause method
-├── 03c_season_split.ipynb        Cause results split by season
-├── 04_persistence.ipynb          Will the extreme last? (RQ3)
-├── 05_coverage.ipynb             How many extremes do drifters see? (RQ4)
-├── 05b_fleet_size.ipynb          Coverage if the fleet were larger
+├── notebooks/                    Run these in order (they read `../src`, `../data_cache`, `../figures`, `../results`)
+│   ├── 01_load_and_subset.ipynb      Downloads and cleans the data, cuts it to the study box
+│   ├── 02_normal_and_extremes.ipynb  The normal, thresholds, satellite events, drifter alarms and scoring (RQ1)
+│   ├── 02b_detection_check.ipynb     Checks the detection against chance
+│   ├── 03_cause.ipynb                Severity and cause of each alarm (RQ2)
+│   ├── 03b_validate_cause.ipynb      Planted-data test of the cause method
+│   ├── 03c_season_split.ipynb        Cause results split by season
+│   ├── 04_persistence.ipynb          Will the extreme last? (RQ3)
+│   ├── 05_coverage.ipynb             How many extremes do drifters see? (RQ4)
+│   └── 05b_fleet_size.ipynb          Coverage if the fleet were larger
 ├── src/
-│   ├── 00_explore.ipynb          Looks at the data first [TODO: confirm]
+│   ├── 00_explore.ipynb          Looks at the data first [TODO: no notebook imports or mentions it; confirm it exists and where it lives]
 │   ├── extremes.py               Normal, thresholds, events, alarms and matching (shared by all notebooks)
-│   ├── detection_check.py        Calculations for 02b_detection_check.ipynb [TODO: confirm]
+│   ├── detection_check.py        Calculations for 02b_detection_check.ipynb
 │   ├── cause.py                  Movement, flux and residual split; labelling rule
-│   ├── synthetic_ocean.py        Made-up ocean data for the planted-data test [TODO: confirm]
-│   ├── season_split.py           Calculations for 03c_season_split.ipynb [TODO: confirm]
+│   ├── synthetic_ocean.py        Made-up ocean data for the planted-data test
+│   ├── season_split.py           Calculations for 03c_season_split.ipynb
 │   ├── persistence.py            Persistence features, baselines and logistic regression
 │   ├── coverage.py               Coverage calculations
-│   ├── coverage_figures.py       Coverage figures [TODO: confirm]
-│   └── fleet_size.py             Calculations for 05b_fleet_size.ipynb [TODO: confirm]
+│   ├── coverage_figures.py       Coverage figures
+│   └── fleet_size.py             Calculations for 05b_fleet_size.ipynb
 ├── figures/                      Output figures (PNG)
-├── results/                      Output tables (CSV) [TODO: confirm folder name]
-└── data_cache/                   Downloaded and intermediate files (not committed) [TODO: confirm folder name]
+├── results/                      Output tables (CSV)
+└── data_cache/                   Downloaded and intermediate files (not committed)
 ```
  
  
@@ -280,16 +281,17 @@ After cleaning, 1,613,946 readings (94.8%) from 798 drifters remain. A daily mea
  
 ### 11.1 Requirements
  
-- Python [TODO: version, for example 3.11]
-- About [TODO] GB of free disk space for `data_cache/`
-- An internet connection for the first run of `01_load_and_subset.ipynb` (the data is downloaded)
+- Python 3.12 (the version the notebooks were run with), and Jupyter (to open and run the notebooks)
+- An internet connection for the first run of `01_load_and_subset.ipynb`. Nothing has to be downloaded by hand: the notebook downloads the drifter data (through `clouddrift`), OISST (NOAA CoastWatch ERDDAP), NCEP/NCAR Reanalysis 1 (NOAA PSL THREDDS) and GOSML (NOAA PMEL), cuts them to the study box and saves them in `data_cache/`. The NOAA servers can answer "too many requests"; the NCEP download waits and retries.
+- About 1 GB of free disk space for `data_cache/` (it was 857 MB after a full run)
+- Run the notebooks from inside the `notebooks/` folder, because they use relative paths (`../src`, `../data_cache`, `../figures`, `../results`)
 ### 11.2 Set up the environment
  
 Clone the repository:
  
 ```bash
-git clone [TODO: repository URL]
-cd [TODO: repository folder]
+git clone https://github.com/tishaylan/DATA3001.git
+cd DATA3001
 ```
  
 Create and activate a virtual environment:
@@ -303,6 +305,20 @@ Install the dependencies:
  
 ```bash
 pip install -r requirements.txt
+```
+ 
+Alternatively, with Anaconda:
+ 
+```bash
+conda create -n kuroshio-sst python=3.12
+conda activate kuroshio-sst
+pip install -r requirements.txt
+```
+ 
+Start Jupyter from the repository folder and open the notebooks in `notebooks/`:
+ 
+```bash
+jupyter lab
 ```
  
 ### 11.3 Dependencies
@@ -327,30 +343,33 @@ jupyter
  
 ## 12. Reproducing the Results
  
-Run the notebooks **in order**, because each notebook reads files written by the one before. Open each notebook in Jupyter and choose **Run All**, or run from the command line in the repository folder:
+Run the notebooks **in order**, because each notebook reads files written by the one before. Open each notebook in Jupyter and choose **Run All**, or run from the command line in the `notebooks/` folder (the notebooks use relative paths such as `..`, so they must be run from there):
  
 ```bash
+cd notebooks
 jupyter nbconvert --to notebook --execute --inplace 01_load_and_subset.ipynb
 ```
  
-| Step | Notebook | Produces | Approximate run time |
+| Step | Notebook | What it does | Main outputs |
 |---|---|---|---|
-| 1 | `01_load_and_subset.ipynb` | Cleaned drifter data and the cached satellite, flux and depth files | [TODO] |
-| 2 | `02_normal_and_extremes.ipynb` | Normal, thresholds, events, alarms and RQ1 tables | [TODO] |
-| 3 | `02b_detection_check.ipynb` | Detection compared with chance | [TODO] |
-| 4 | `03_cause.ipynb` | RQ2 tables and figures | About 2–3 minutes |
-| 5 | `03b_validate_cause.ipynb` | Planted-data test of the cause method | [TODO] |
-| 6 | `03c_season_split.ipynb` | Cause results by season | [TODO] |
-| 7 | `04_persistence.ipynb` | RQ3 tables and figures | [TODO] |
-| 8 | `05_coverage.ipynb` | RQ4 tables and maps | [TODO] |
-| 9 | `05b_fleet_size.ipynb` | Fleet-size results | [TODO] |
+| 1 | `01_load_and_subset.ipynb` | Downloads the drifter, OISST, NCEP and GOSML data, applies the drifter quality filters and cuts everything to the study box | `data_cache/cleaned_gdp.parquet`, `oisst_region.nc`, `ncep2_flux_wind.nc`, `gosml_mld.nc`, `manifest.json`; `figures/flag_counts.png` |
+| 2 | `02_normal_and_extremes.ipynb` | Fits the normal and thresholds, finds the satellite events, runs the drifter alarms and scores them (RQ1) | `data_cache/02_normal_coefs.nc`, `02_thresholds_primary.nc`, `02_reference_events.parquet`, `02_alarms.parquet`, `02_alarm_active_days.parquet`, `02_outputs.json`; `results/02_*.csv`; `figures/02_fig*.png` |
+| 3 | `02b_detection_check.ipynb` | Compares the detection with chance baselines and groups events into heatwaves | `results/02b_chance_summary.csv`, `02b_detection_rates.csv`, `02b_heatwave_groups.csv` and others; `figures/02b_fig*.png` |
+| 4 | `03_cause.ipynb` | Severity and the movement / flux / residual split for each alarm, with Monte Carlo uncertainty and labels (RQ2) | `data_cache/03_cause_budget.parquet`; `results/03_label_shares.csv`, `03_sensitivity.csv`, `03_cause_budget.csv` and others; `figures/03_fig*.png` |
+| 5 | `03b_validate_cause.ipynb` | Tests the cause method on planted (made-up) data | `results/03b_planted_scenarios.csv`, `03b_null_test.csv`; `figures/03_fig6_planted_data.png` |
+| 6 | `03c_season_split.ipynb` | Cause results split by season | `results/03c_label_shares_by_season.csv`, `03c_named_shares_by_season.csv`, `03c_summer_minus_winter.csv`; `figures/03c_fig*.png` |
+| 7 | `04_persistence.ipynb` | Builds the features and labels, fits the logistic regression and the two baselines (RQ3) | `data_cache/04_features.parquet`, `04_labels.parquet`, `04_predictions.parquet`; `results/04_persistence_scores.csv`, `04_calibration.csv`, `04_coefficients.csv` and others; `figures/04_fig*.png` |
+| 8 | `05_coverage.ipynb` | How many extremes had a drifter within 25, 50 and 100 km (RQ4) | `data_cache/05_event_coverage.parquet`; `results/05_coverage.csv`, `05_best_distance.csv`, `05_agreement.csv` and others; `figures/05_fig*.png` |
+| 9 | `05b_fleet_size.ipynb` | Coverage if the drifter fleet were larger | `results/05b_coverage_summary.csv`, `05b_cell_days_summary.csv` and others; `figures/05b_fig*.png` |
+ 
+To check that the code runs before a full run, notebooks 02 to 05b have a `quick_test = True` switch near the top. It runs one year (or a small sub-box) with few resamples, and its numbers are not results. Set it back to `False` for the real run.
  
 ### Notes
  
 - If a file in `data_cache/` already exists, `01_load_and_subset.ipynb` reuses it. Delete the file to download it again.
 - Downloaded datasets can change slightly when they are downloaded again. `data_cache/manifest.json` records the settings each file was made with.
 - Figures are saved to `figures/` and tables to `results/`.
-- [TODO: Run the notebooks from a fresh clone to confirm that the file paths inside them work from the repository folder.]
+- [TODO: Run the notebooks from a fresh clone to confirm that the file paths inside them work from the `notebooks/` folder.]
 ---
  
 ## 13. Contributors
