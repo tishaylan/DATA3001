@@ -1,0 +1,9 @@
+scenario,scenario_label,file,measure,source_column,share
+true depth 30 m (= the assumed median),"true depth 30 m
+(= the assumed median)",results/03b_planted_scenarios.csv,share of named labels that were wrong,named_wrong,0.0327214684756584
+true depth 30 m (= the assumed median),"true depth 30 m
+(= the assumed median)",results/03b_planted_scenarios.csv,share of all windows left unclear,share_unclear,0.2270203578038248
+true depth 5 m (shallower than the assumed range),"true depth 5 m
+(shallower than the assumed range)",results/03b_planted_scenarios.csv,share of named labels that were wrong,named_wrong,0.885036496350365
+true depth 5 m (shallower than the assumed range),"true depth 5 m
+(shallower than the assumed range)",results/03b_planted_scenarios.csv,share of all windows left unclear,share_unclear,0.2063721940622737

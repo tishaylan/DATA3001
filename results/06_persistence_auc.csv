@@ -1,0 +1,4 @@
+method,method_label,is_model,auc,auc_lo,auc_hi
+logistic regression,logistic regression,True,0.5395488721804511,0.4955224517174099,0.5842632588933022
+baseline B: lasted long,"baseline B
+(days since onset)",False,0.5114893001735107,0.4819089843078206,0.5390529641212642

@@ -1,0 +1,3 @@
+case,i_lat,j_lon,lat,lon,start,end,duration_days,delay_days,drifter_id,chosen_because
+detected,46,70,37.625,145.625,2022-01-08,2022-03-27,79,5.0,300534060522490,"strict hit with delay 5 days, closest to the median delay of 2570 strict hits inside the box (5 days)"
+missed,16,59,30.125,142.875,2015-03-31,2015-04-14,15,,127412,"no warm alarm on near the event; duration 15 days, closest to the median duration of 11470 covered events inside the box (15 days)"

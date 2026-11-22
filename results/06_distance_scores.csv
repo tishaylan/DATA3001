@@ -1,0 +1,19 @@
+distance_km,kind,measure,source_column,value
+25,warm,share covered,share_covered,0.0364579263311192
+25,warm,headline detection rate,detection_rate,0.7511691348402182
+25,warm,strict detection rate,detection_rate_strict,0.1527669524551831
+25,cold,share covered,share_covered,0.0320832925356571
+25,cold,headline detection rate,detection_rate,0.7433028145133944
+25,cold,strict detection rate,detection_rate_strict,0.1631061376737877
+50,warm,share covered,share_covered,0.0857883706887365
+50,warm,headline detection rate,detection_rate,0.7327757535607817
+50,warm,strict detection rate,detection_rate_strict,0.2259026167605167
+50,cold,share covered,share_covered,0.0709770771456857
+50,cold,headline detection rate,detection_rate,0.7113733905579399
+50,cold,strict detection rate,detection_rate_strict,0.2553648068669528
+100,warm,share covered,share_covered,0.1793272475402266
+100,warm,headline detection rate,detection_rate,0.6851404349720714
+100,warm,strict detection rate,detection_rate_strict,0.3205245018420948
+100,cold,share covered,share_covered,0.1568045084152006
+100,cold,headline detection rate,detection_rate,0.6212447096371332
+100,cold,strict detection rate,detection_rate_strict,0.3236661347394713
