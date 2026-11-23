@@ -4,7 +4,7 @@
  
 **Group 9**
  
-Kexi Zhang · Lefika Kauta · Xinke Li · Mohammed Rashed Ali Alshabbani Alketbi · Tishaylan Gungudoo
+Mohammed Rashed Ali Alshabbani Alketbi · Tishaylan Gungudoo · Lefika Kauta · Xinke Li · Kexi Zhang
  
 Client: Shane Elipot, NOAA Global Drifter Program · Region: Kuroshio and its Extension (130–150°E, 28–40°N)
  
@@ -49,25 +49,25 @@ A rise in drifter temperature does not necessarily indicate an extreme: a buoy m
 ### 2.2 Research questions
  
 | # | Research question |
-|---|---|
+|----|------------------------------------------------------------|
 | RQ1 | Can drifters detect temperature extremes while they are happening? |
 | RQ2 | Can we assess the severity of an extreme and its likely cause? |
 | RQ3 | Can we predict whether an extreme will persist for 10 more days? |
 | RQ4 | How well do drifters cover these extremes at 25, 50 and 100 km? |
  
-Four research questions guide the analysis: (1) Can a drifter flag a warm or cold extreme while it is happening? (2) How severe is a detected extreme, and which mechanisms are consistent with its development? (3) Can information available at an assessment time distinguish events that continue for at least ten more days? (4) How often is a usable drifter within 25, 50 or 100 km of a reference event? These questions connect detection and interpretation with the spatial and temporal availability of observations.
+Together, these questions link detection and interpretation to the spatial and temporal availability of observations.
  
 ### 2.3 Scope
  
-The study covers 130–150°E and 28–40°N, using settings selected on 2003–2014 and evaluated on 2015–2022. GDP observations are drawn from the hourly archive described by Elipot et al. (2022b). Local seasonal references are refitted using preceding observations only. The contribution is an integrated retrospective evaluation that makes observational availability explicit alongside conditional detection, severity assessment, diagnostic anomaly budgets and persistence discrimination. It supports interpretation of observed extremes while identifying the limits of the available network. The following literature review and methodology establish the context and implementation of this evaluation.
+The study covers 130–150°E and 28–40°N, using settings selected on 2003–2014 and evaluated on 2015–2022. GDP observations are drawn from the hourly archive described by Elipot et al. (2022b). Local seasonal references are refitted using preceding observations only. The contribution is an integrated retrospective evaluation that makes observational availability explicit alongside conditional detection, severity assessment, diagnostic anomaly budgets and persistence discrimination. It supports interpretation of observed extremes while identifying the limits of the available network.
  
 ---
  
 ## 3. Literature Review
  
-Marine heatwaves are usually defined from sea surface temperature. Hobday et al. (2016) define one as a period of at least five days with temperature above the seasonal 90th percentile, and Hobday et al. (2018) rank events into four categories by how many times the anomaly exceeds the distance between the normal and the threshold. Existing monitoring tools, such as the Marine Heatwave Tracker (Schlegel, n.d.) and NOAA Coral Reef Watch's Marine Heatwave Watch (NOAA Coral Reef Watch, n.d.), use gridded sea surface temperature data to identify unusually warm conditions, such as the OISST product (Huang et al. 2021). While these tools are useful for showing where warming occurs, they do not directly explain whether the heat was transported into a region by ocean currents or formed locally.
+Marine heatwaves are usually defined from sea surface temperature. Hobday et al. (2016) define one as a period of at least five days with temperature above the seasonal 90th percentile, and Hobday et al. (2018) rank events into four categories by how many times the anomaly exceeds the distance between the normal and the threshold. Existing monitoring tools, such as the Marine Heatwave Tracker (Schlegel n.d.) and NOAA Coral Reef Watch's Marine Heatwave Watch (NOAA Coral Reef Watch n.d.), use gridded sea surface temperature data to identify unusually warm conditions, such as the OISST product (Huang et al. 2021). While these tools are useful for showing where warming occurs, they do not directly explain whether the heat was transported into a region by ocean currents or formed locally.
  
-The Kuroshio carries warm water northeastward along southern Japan, and changes in its path can affect coastal sea surface temperatures. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025, making it the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3 °C above the historical average and sometimes reached anomalies of 5 °C (Sugimoto, 2025). These unusually warm conditions may result from current-driven heat transport, local air-sea heating, or a combination of both. Previous research further suggests that transport-driven marine heatwaves can persist longer and extend deeper than those driven primarily by air-sea heat exchange (Zhao et al. 2026). Drifters provide a different perspective because they record position, velocity and near-surface temperature while moving with the water (Elipot et al. 2016; Elipot et al. 2022a). It is not yet clear how well this data can detect extremes while they are happening, how severe those events are, and what may be driving them. This project addresses that gap in the Kuroshio region.
+The Kuroshio carries warm water northeastward along southern Japan, and changes in its path can affect coastal sea surface temperatures. The Japan Meteorological Agency (2025) reported that the latest Kuroshio Large Meander lasted from August 2017 to April 2025, making it the longest recorded event since 1965. During this period, summer temperatures off Tokai-Kanto were around 3 °C above the historical average and sometimes reached anomalies of 5 °C (Sugimoto 2025). These unusually warm conditions may result from current-driven heat transport, local air-sea heating, or a combination of both. Previous research further suggests that transport-driven marine heatwaves can persist longer and extend deeper than those driven primarily by air-sea heat exchange (Zhao et al. 2026). Drifters provide a different perspective because they record position, velocity and near-surface temperature while moving with the water (Elipot et al. 2016; Elipot et al. 2022a). It is not yet clear how well this data can detect extremes while they are happening, how severe those events are, and what may be driving them. This project addresses that gap in the Kuroshio region.
  
 ---
  
@@ -141,7 +141,6 @@ The table below counts what the analysis uses. Drifter-days are days with a usab
 ### 4.5 Where the data is stored
  
 - Downloaded and intermediate files are written to `data_cache/` when the notebooks run. Its `.nc`, `.parquet` and `.csv` files are excluded from the repository by `.gitignore` (about 860 MB after a full run).
-- Large files are not committed to the repository. Running `01_load_and_subset.ipynb` downloads them again (section 10).
  
 ---
  
@@ -175,7 +174,7 @@ The threshold is how much above the normal the drifter temperature needs to be t
  
 *Figure 5.2.1: Warm (red) and cold (blue) threshold lines through the year at the example square (29.5°N, 135.5°E), for the first refit (2003, solid) and the last refit (2022, dashed).*
  
-Figure 5.2.1 shows the thresholds through the year for one square (29.5°N, 135.5°E). The red lines are the warm threshold and the blue lines are the cold threshold. The solid lines are the first refit (2003) and the dashed lines are the final refit (2022). The thresholds change through the year, and they shift slightly between refits because each refit uses more years of data.
+As Figure 5.2.1 shows, the thresholds change through the year, and they shift slightly between refits because each refit uses more years of data.
  
 ### 5.3 Satellite reference events
  
@@ -197,7 +196,7 @@ The drifter anomaly. Given how small the thresholds are, a correction offset is 
  
 *Figure 5.4.1: Two warm events from the test years. The dark line is the satellite anomaly, the dashed red line is the warm threshold and the pink block is the event. Circles are the drifter anomaly, filled when the drifter is within 50 km, and the strip below shows the alarm. In the left panel the event is detected. In the right panel it is missed.*
  
-Figure 5.4.1 shows two warm events from the test years. The dark line is the satellite anomaly, the dashed red line is the warm threshold, and the pink block is the event. The circles are the drifter anomaly, filled when the drifter is within 50 km. The strip underneath shows the alarm. In the left panel the alarm rings during the event, so it is detected. In the right panel the drifter drifts out of range early and the alarm only rings after the event has ended, so it is missed.
+In Figure 5.4.1, the alarm in the left panel rings during the event, so it is detected. In the right panel the drifter drifts out of range early and the alarm only rings after the event has ended, so it is missed.
  
 ### 5.5 Checking the detection against chance
  
@@ -375,7 +374,7 @@ Put simply, a drifter is useful when it is in the right place, and it rarely is.
  
 All of this depends on a drifter being close by, which is where RQ4 comes in. Inside the study box at 50 km, a usable drifter passed near only about one warm cell event in seven, and on any given event day the chance of one being there was 2.65%. We can’t multiply the detection and coverage figures together, because they are counted over different sets of events. Still, the gap between them is large enough that sampling clearly matters more than how good the detector is. Even the most generous fleet scenario, twelve times the historical track set, only lifted warm coverage to about 74% at 50 km, and that assumes the extra drifters travel the same routes as past ones.
  
-There is little point competing with gridded services on detection, since the Marine Heatwave Tracker (Schlegel, n.d.) and NOAA Coral Reef Watch (n.d.) already check every cell daily. Where drifters do offer something new is an hourly in-situ record that moves with the water. Knowing where a drifter is and how fast it is going lets us follow a temperature budget along its path. Zhao et al. (2026) separated heatwave drivers with model heat budgets; we tried something similar using observations alone. Mechanically it worked, but movement explained only about a fifth of alarm days, heat flux hardly any (3.2%), and 42% fell into the residual. Summer stands out. The residual made up 72.5% of named causes in summer, when mixed layers are at their shallowest, and the planted-data test showed that a real layer shallower than the assumed one lets part of the heat-flux signal leak into the residual. Some of what we called residual in summer could simply be surface heating that the budget failed to credit. Whichever way that turns out, we doubt drifters can attribute causes reliably without some information from below the surface.
+There is little point competing with gridded services on detection, since the Marine Heatwave Tracker (Schlegel n.d.) and NOAA Coral Reef Watch (n.d.) already check every cell daily. Where drifters do offer something new is an hourly in-situ record that moves with the water. Knowing where a drifter is and how fast it is going lets us follow a temperature budget along its path. Zhao et al. (2026) separated heatwave drivers with model heat budgets; we tried something similar using observations alone. Mechanically it worked, but movement explained only about a fifth of alarm days, heat flux hardly any (3.2%), and 42% fell into the residual. Summer stands out. The residual made up 72.5% of named causes in summer, when mixed layers are at their shallowest, and the planted-data test showed that a real layer shallower than the assumed one lets part of the heat-flux signal leak into the residual. Some of what we called residual in summer could simply be surface heating that the budget failed to credit. Whichever way that turns out, we doubt drifters can attribute causes reliably without some information from below the surface.
  
 This has a knock-on effect for persistence. Zhao et al. (2026) report that heatwaves driven by heat transport usually last longer and reach deeper than those driven by air-sea exchange, so we expected the cause labels to help the model. They didn’t: taking them out changed the test AUC from 0.540 to 0.539. Perhaps the labels are too noisy to carry any signal about duration, which is what the planted-data test and the large residual would lead you to expect. It is also possible that how long an event lasts depends mostly on its overall size, which a single drifter has no way of seeing. The data we have can’t separate the two.
  
@@ -395,7 +394,7 @@ Some of our intervals are probably too narrow. Hourly values are interpolated, o
  
 For the cause analysis, the planted-data test makes clear which assumptions matter most. Mixed layers here are shallow in summer, yet in winter they can reach below 100 m in the Kuroshio Extension (de Boyer Montégut et al. 2004). Holding depth fixed would understate the heat-flux piece in summer and overstate it in winter, so labels could be pushed in opposite directions by season. That may account for some of the summer residual. The flux data are coarse as well: the NCEP/NCAR reanalysis (Kalnay et al. 1996) has a grid of roughly 1.9°, against 0.25° for the normal. Because the normal is smooth, fronts and eddies near the jet are blurred, and some of the movement signal there has likely landed in the residual. Whatever ends up in the residual, whether mixing, entrainment, drifter slip or instrument error, cannot be pulled apart with these data. We also could not label 18.8% of alarm days because budget inputs were missing. If those days are unusual in where or when they occur, the label shares will be biased in ways we cannot correct.
  
-The baseline raises one more issue. The normal and thresholds are refitted each year from earlier data, so every refit from 2018 on includes some years of the 2017–2025 Large Meander (Japan Meteorological Agency, 2025). The baseline therefore leans toward meander conditions, which may hide some warm anomalies near Tokai in the later test years. The GDP archive stops in October 2022, so that final year is incomplete. Finally, all event and alarm definitions were fixed on the tuning data, and we only tested sensitivity to the matching radius and the persistence horizon. Everything here also comes from a single region.
+The baseline raises one more issue. The normal and thresholds are refitted each year from earlier data, so every refit from 2018 on includes some years of the 2017–2025 Large Meander (Japan Meteorological Agency 2025). The baseline therefore leans toward meander conditions, which may hide some warm anomalies near Tokai in the later test years. The GDP archive stops in October 2022, so that final year is incomplete. Finally, all event and alarm definitions were fixed on the tuning data, and we only tested sensitivity to the matching radius and the persistence horizon. Everything here also comes from a single region.
  
 ---
  
@@ -432,8 +431,8 @@ Finally, mechanism analysis could use mixed-layer depth estimates closer to the 
 ### 9.1 Requirements
  
 - Python 3.12 (the version the notebooks were run with), and Jupyter (to open and run the notebooks)
-- An internet connection for the first run of `01_load_and_subset.ipynb`. Nothing has to be downloaded by hand: the notebook downloads the drifter data (through `clouddrift`), OISST (NOAA CoastWatch ERDDAP), NCEP/NCAR Reanalysis 1 (NOAA PSL THREDDS) and GOSML (NOAA PMEL), cuts them to the study box and saves them in `data_cache/`. The NOAA servers can answer "too many requests"; the NCEP download waits and retries.
-- About 1 GB of free disk space for `data_cache/` (it was about 860 MB after a full run)
+- An internet connection for the first run of `01_load_and_subset.ipynb`. Nothing has to be downloaded by hand: the notebook downloads all the datasets in section 4.1, cuts them to the study box and saves them in `data_cache/`. The NOAA servers can answer "too many requests"; the NCEP download waits and retries.
+- About 1 GB of free disk space for `data_cache/`
 - Run the notebooks from the repository's top folder (where they are saved), because they find `src/`, `data_cache/`, `figures/` and `results/` from there
 ### 9.2 Set up the environment
  
@@ -493,7 +492,7 @@ jupyterlab
  
 ## 10. Reproducing the Results
  
-To reproduce every result and figure in this report, set up the environment (section 9), then run the notebooks **in order**, because each notebook reads files written by the one before. Open each notebook in Jupyter and choose **Run All**, or run from the command line in the repository's top folder (the notebooks find `src/`, `data_cache/`, `figures/` and `results/` from there). To run all nine notebooks in order from the command line (on Windows, use Git Bash):
+To reproduce every result and figure in this report, set up the environment (section 9), then run the notebooks **in order**, because each notebook reads files written by the one before. Open each notebook in Jupyter and choose **Run All**, or run from the command line in the repository's top folder. To run all nine notebooks in order from the command line (on Windows, use Git Bash):
  
 ```bash
 for nb in 01_load_and_subset 02_normal_and_extremes 02b_detection_check \
@@ -502,19 +501,6 @@ for nb in 01_load_and_subset 02_normal_and_extremes 02b_detection_check \
     jupyter nbconvert --to notebook --execute --inplace $nb.ipynb
 done
 ```
- 
-### To reproduce one result
- 
-Each result needs the notebooks it reads from, run in this order.
- 
-| Result | Run these notebooks, in order |
-|---|---|
-| Detection rates and false alarms (6.1) | `01_load_and_subset`, `02_normal_and_extremes`, `02b_detection_check` |
-| Severity and cause shares (6.2) | `01_load_and_subset`, `02_normal_and_extremes`, `03_cause` (and `03b_validate_cause` for the planted-data test) |
-| Cause by season (6.2) | `01_load_and_subset`, `02_normal_and_extremes`, `03_cause`, `03c_season_split` |
-| Persistence scores (6.3) | `01_load_and_subset`, `02_normal_and_extremes`, `03_cause`, `04_persistence` |
-| Coverage (6.4) | `01_load_and_subset`, `02_normal_and_extremes`, `05_coverage` |
-| Fleet size (6.4) | `01_load_and_subset`, `02_normal_and_extremes`, `05_coverage`, `05b_fleet_size` |
  
 ### Notes
  
